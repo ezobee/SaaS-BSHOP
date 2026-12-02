@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Catalog & Order Desk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #FAF8F5;
+      --paper-muted: #F2EFE9;
+      --ink: #141413;
+      --ink-muted: #5C5A54;
+      --hairline: #E2DDD3;
+      --store-accent: #0f766e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .tabular-price {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .hairline-border {
+      border-color: var(--hairline);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .pill-active {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .btn-accent {
+      background-color: var(--store-accent);
+      color: #ffffff;
+    }
+    .btn-accent:hover {
+      filter: brightness(0.93);
+    }
+
+    .accent-badge {
+      color: var(--store-accent);
+      border-color: var(--store-accent);
+    }
+  </style>
+</head>
+<body class="pb-28 antialiased selection:bg-stone-800 selection:text-stone-100">
+
+  <!-- Top Editorial Ledger Strip -->
+  <div class="border-b hairline-border bg-[#F4F1EA] px-4 py-2 text-xs text-[#5C5A54]">
+    <div class="mx-auto flex max-w-4xl items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-block h-2 w-2 rounded-full" style="background-color: var(--store-accent);"></span>
+        <span id="topLedgerStatus" class="font-medium uppercase tracking-wider">Verified WhatsApp Trade Desk</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a id="adminShortcutLink" href="#" class="underline decoration-stone-400 underline-offset-4 hover:text-[#141413]">Merchant Desk</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Storefront Header -->
+  <header class="border-b hairline-border bg-[#FAF8F5]">
+    <div class="mx-auto max-w-4xl px-4 py-6 sm:py-8">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p id="storeDomainBadge" class="mb-1.5 text-xs font-semibold uppercase tracking-widest text-[#5C5A54]">
+            Direct Order Catalog
+          </p>
+          <h1 id="storeNameHeading" class="font-serif-editorial text-3xl font-semibold leading-tight text-[#141413] sm:text-4xl">
+            Loading Storefront...
+          </h1>
+          <p id="storeTaglineText" class="mt-2 max-w-2xl text-sm leading-relaxed text-[#5C5A54]">
+            Fetching live inventory and Naira price list...
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 self-start sm:self-end">
+          <a
+            id="directWhatsappBtn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-2 border hairline-border bg-white px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-[#141413] transition hover:bg-[#F2EFE9]"
+          >
+            <span>Enquire on WhatsApp</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Search & Category Filter Bar -->
+      <div class="mt-6 flex flex-col gap-3 pt-4 border-t hairline-border sm:flex-row sm:items-center sm:justify-between">
+        <!-- Category Pills -->
+        <div id="categoryPillBar" class="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+          <button
+            type="button"
+            data-category="ALL"
+            class="pill-active shrink-0 border hairline-border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition"
+          >
+            All Items
+          </button>
+        </div>
+
+        <!-- Quick Filter Input -->
+        <div class="relative w-full sm:w-64 shrink-0">
+          <input
+            id="catalogSearchInput"
+            type="search"
+            placeholder="Filter catalog items..."
+            class="w-full border hairline-border bg-white px-3 py-1.5 text-sm text-[#141413] placeholder-[#8C887F] focus:border-[#141413] focus:outline-none"
+          />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Product Catalog Grid -->
+  <main class="mx-auto max-w-4xl px-4 py-6">
+    <!-- Inventory Count Subbar -->
+    <div class="mb-4 flex items-center justify-between text-xs text-[#5C5A54]">
+      <span id="catalogCountLabel">Showing 0 items</span>
+      <span class="tabular-price">Prices in Nigerian Naira (&#8358;)</span>
+    </div>
+
+    <!-- Loading Skeleton -->
+    <div id="loadingGridState" class="grid grid-cols-2 gap-px bg-[#E2DDD3] border hairline-border sm:grid-cols-3">
+      <div class="bg-[#FAF8F5] p-4 h-72 animate-pulse"></div>
+      <div class="bg-[#FAF8F5] p-4 h-72 animate-pulse"></div>
+      <div class="bg-[#FAF8F5] p-4 h-72 animate-pulse hidden sm:block"></div>
+    </div>
+
+    <!-- Product Grid (1px Hairline Ledger Grid) -->
+    <div
+      id="productGrid"
+      class="hidden grid-cols-2 gap-px border hairline-border bg-[#E2DDD3] sm:grid-cols-3"
+    ></div>
+
+    <!-- Empty Catalog or Empty Filter State -->
+    <div
+      id="emptyCatalogState"
+      class="hidden border hairline-border bg-white p-8 text-center my-4"
+    >
+      <p class="text-xs font-semibold uppercase tracking-widest text-[#5C5A54]">Catalog Notice</p>
+      <h2 id="emptyStateTitle" class="font-serif-editorial mt-2 text-2xl font-semibold text-[#141413]">
+        No items currently listed
+      </h2>
+      <p id="emptyStateSubtitle" class="mx-auto mt-2 max-w-md text-sm text-[#5C5A54]">
+        This vendor is updating their shelf. You can send a direct WhatsApp message for custom orders or open the merchant desk to add items.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-3">
+        <button
+          id="resetFilterBtn"
+          type="button"
+          class="hidden border hairline-border bg-[#FAF8F5] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#141413] hover:bg-[#F2EFE9]"
+        >
+          Show All Items
+        </button>
+        <a
+          id="emptyWhatsappLink"
+          href="#"
+          target="_blank"
+          rel="noopener"
+          class="btn-accent inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider"
+        >
+          Message Vendor on WhatsApp
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="mx-auto max-w-4xl border-t hairline-border px-4 py-6 mt-8 text-xs text-[#5C5A54]">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span>Powered by ShopLink NG</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/privacy" class="underline underline-offset-4 hover:text-[#141413]">Privacy Policy</a>
+        <a href="/terms-of-service" class="underline underline-offset-4 hover:text-[#141413]">Terms of Service</a>
+        <a href="/terms-of-use" class="underline underline-offset-4 hover:text-[#141413]">Terms of Use</a>
+        <a href="/terms-and-conditions" class="underline underline-offset-4 hover:text-[#141413]">Terms and Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Bottom Order Bag Bar -->
+  <div
+    id="stickyBagBar"
+    class="fixed inset-x-0 bottom-0 z-30 hidden border-t border-[#141413] bg-[#141413] text-[#FAF8F5]"
+  >
+    <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5">
+      <div>
+        <p class="text-[11px] uppercase tracking-widest text-stone-400">Your Order Bag</p>
+        <p class="tabular-price text-base font-semibold">
+          <span id="stickyBagCount">0 items</span>
+          <span class="mx-1.5 text-stone-500">/</span>
+          <span id="stickyBagSubtotal">&#8358;0</span>
+        </p>
+      </div>
+      <button
+        id="openBagDrawerBtn"
+        type="button"
+        class="btn-accent inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider"
+      >
+        <span>Review &amp; Send Order</span>
+        <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-Up Order Bag Drawer Modal -->
+  <div
+    id="bagDrawerOverlay"
+    class="fixed inset-0 z-40 hidden bg-black/50 backdrop-blur-[1px] transition-opacity"
+  >
+    <div class="fixed inset-x-0 bottom-0 z-50 mx-auto max-w-2xl border-t hairline-border bg-[#FAF8F5] shadow-2xl max-h-[90vh] flex flex-col">
+      <!-- Drawer Header -->
+      <div class="flex items-center justify-between border-b hairline-border px-5 py-4 bg-[#F4F1EA]">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-[#5C5A54]">WhatsApp Dispatch Slip</p>
+          <h2 class="font-serif-editorial text-xl font-semibold text-[#141413]">Your Order Bag</h2>
+        </div>
+        <button
+          id="closeBagDrawerBtn"
+          type="button"
+          class="border hairline-border bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#141413] hover:bg-[#F2EFE9]"
+        >
+          Close
+        </button>
+      </div>
+
+      <!-- Drawer Scrollable Body -->
+      <div class="overflow-y-auto p-5 space-y-5 flex-1">
+        <!-- Line Items Container -->
+        <div id="bagItemsList" class="divide-y divide-[#E2DDD3] border hairline-border bg-white"></div>
+
+        <!-- Delivery Details Form -->
+        <div class="border hairline-border bg-white p-4 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#141413]">
+            Buyer &amp; Delivery Note (Optional)
+          </p>
+          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div>
+              <label for="buyerNameInput" class="block text-xs text-[#5C5A54] mb-1">Your Name</label>
+              <input
+                id="buyerNameInput"
+                type="text"
+                placeholder="e.g. Eseoghene / Emeka"
+                class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="buyerLocationInput" class="block text-xs text-[#5C5A54] mb-1">Town / Delivery Landmark</label>
+              <input
+                id="buyerLocationInput"
+                type="text"
+                placeholder="e.g. DSUST Gate Ozoro / Jakpa Rd Warri"
+                class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              />
+            </div>
+          </div>
+          <div>
+            <label for="buyerNoteInput" class="block text-xs text-[#5C5A54] mb-1">Special Instruction</label>
+            <input
+              id="buyerNoteInput"
+              type="text"
+              placeholder="e.g. Preferred size, spice level, or pickup time"
+              class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- Drawer Footer with Total & One-Tap WhatsApp Checkout -->
+      <div class="border-t hairline-border bg-[#F4F1EA] p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-[#5C5A54]">Estimated Order Total</span>
+          <span id="drawerTotalNaira" class="tabular-price font-serif-editorial text-2xl font-semibold text-[#141413]">
+            &#8358;0
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            id="clearBagBtn"
+            type="button"
+            class="border hairline-border bg-white px-3.5 py-3 text-xs font-semibold uppercase tracking-wider text-[#5C5A54] hover:text-[#141413]"
+          >
+            Clear
+          </button>
+          <button
+            id="whatsappCheckoutBtn"
+            type="button"
+            class="btn-accent flex-1 py-3 px-4 text-xs font-semibold uppercase tracking-wider text-center transition"
+          >
+            Send Order on WhatsApp &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        slug: '',
+        domain: '',
+        store: null,
+        products: [],
+        activeCategory: 'ALL',
+        searchQuery: '',
+        bag: {} // { [productId]: quantity }
+      };
+
+      const nairaFormatter = new Intl.NumberFormat('en-NG');
+      function formatNaira(amount) {
+        const num = Number(amount) || 0;
+        return '\u20A6' + nairaFormatter.format(num);
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeAccentColor(rawColor) {
+        const candidate = String(rawColor || '').trim();
+        return /^#[0-9a-fA-F]{6}$/.test(candidate) ? candidate : '#0f766e';
+      }
+
+      function sanitizeMediaUrl(rawUrl, fallbackKey) {
+        const candidate = String(rawUrl || (fallbackKey ? `/media/${fallbackKey}` : '')).trim();
+        return candidate.startsWith('/media/') || candidate.startsWith('https://')
+          ? candidate
+          : '/media/demo/default';
+      }
+
+      async function parseApiJson(res) {
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (_) {
+          throw new Error(
+            `Server returned HTML instead of JSON (HTTP ${res.status}). Make sure the site is deployed with Netlify Functions (via Git or npx netlify deploy --prod), not static drag-and-drop.`
+          );
+        }
+      }
+
+      function detectTenantContext() {
+        const url = new URL(window.location.href);
+        const pathMatch = url.pathname.match(/^\/s\/([a-zA-Z0-9_-]+)/);
+        const querySlug = url.searchParams.get('slug') || '';
+        const queryDomain = url.searchParams.get('domain') || '';
+
+        if (pathMatch && pathMatch[1]) {
+          state.slug = pathMatch[1].toLowerCase();
+        } else if (querySlug) {
+          state.slug = querySlug.toLowerCase();
+        } else if (queryDomain) {
+          state.domain = queryDomain.toLowerCase();
+        } else {
+          state.domain = window.location.hostname.toLowerCase();
+        }
+      }
+
+      function getBagStorageKey() {
+        const keyId = (state.store && state.store.slug) || state.slug || state.domain || 'default';
+        return 'delta_store_bag_' + keyId;
+      }
+
+      function loadBagFromStorage() {
+        try {
+          const raw = localStorage.getItem(getBagStorageKey());
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              state.bag = parsed;
+            }
+          }
+        } catch (_) {
+          state.bag = {};
+        }
+        pruneSoldOutFromBag();
+      }
+
+      function saveBagToStorage() {
+        try {
+          localStorage.setItem(getBagStorageKey(), JSON.stringify(state.bag));
+        } catch (_) {}
+      }
+
+      function pruneSoldOutFromBag() {
+        if (!state.products.length) return;
+        const validStockMap = new Map();
+        state.products.forEach((p) => {
+          if (Number(p.in_stock) === 1) {
+            validStockMap.set(p.id, p);
+          }
+        });
+        let changed = false;
+        Object.keys(state.bag).forEach((pid) => {
+          if (!validStockMap.has(pid) || state.bag[pid] <= 0) {
+            delete state.bag[pid];
+            changed = true;
+          }
+        });
+        if (changed) saveBagToStorage();
+      }
+
+      function updateItemQuantity(productId, delta) {
+        const product = state.products.find((p) => p.id === productId);
+        if (!product || Number(product.in_stock) !== 1) return;
+
+        const current = Number(state.bag[productId] || 0);
+        const next = current + delta;
+        if (next <= 0) {
+          delete state.bag[productId];
+        } else {
+          state.bag[productId] = next;
+        }
+        saveBagToStorage();
+        renderCatalogGrid();
+        renderBagSummary();
+      }
+
+      function getFilteredProducts() {
+        return state.products.filter((item) => {
+          const matchesCat =
+            state.activeCategory === 'ALL' ||
+            String(item.category || 'General').toLowerCase() === state.activeCategory.toLowerCase();
+          if (!matchesCat) return false;
+
+          if (!state.searchQuery) return true;
+          const q = state.searchQuery.toLowerCase();
+          return (
+            String(item.name || '').toLowerCase().includes(q) ||
+            String(item.description || '').toLowerCase().includes(q) ||
+            String(item.category || '').toLowerCase().includes(q)
+          );
+        });
+      }
+
+      function renderCategoryPills() {
+        const bar = document.getElementById('categoryPillBar');
+        const categories = ['ALL'];
+        const seen = new Set(['all']);
+
+        state.products.forEach((p) => {
+          const cat = String(p.category || 'General').trim();
+          if (cat && !seen.has(cat.toLowerCase())) {
+            seen.add(cat.toLowerCase());
+            categories.push(cat);
+          }
+        });
+
+        bar.innerHTML = categories
+          .map((cat) => {
+            const isActive = state.activeCategory.toLowerCase() === cat.toLowerCase();
+            const label = cat === 'ALL' ? 'All Items' : escapeHtml(cat);
+            return `<button
+              type="button"
+              data-category="${escapeHtml(cat)}"
+              class="${
+                isActive
+                  ? 'pill-active'
+                  : 'bg-white text-[#141413] hover:bg-[#F2EFE9]'
+              } shrink-0 border hairline-border px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition"
+            >${label}</button>`;
+          })
+          .join('');
+
+        bar.querySelectorAll('button[data-category]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.getAttribute('data-category') || 'ALL';
+            renderCategoryPills();
+            renderCatalogGrid();
+          });
+        });
+      }
+
+      function renderCatalogGrid() {
+        const gridEl = document.getElementById('productGrid');
+        const emptyEl = document.getElementById('emptyCatalogState');
+        const countLabel = document.getElementById('catalogCountLabel');
+        const resetBtn = document.getElementById('resetFilterBtn');
+        const filtered = getFilteredProducts();
+
+        countLabel.textContent = `Showing ${filtered.length} of ${state.products.length} item${
+          state.products.length === 1 ? '' : 's'
+        }`;
+
+        if (filtered.length === 0) {
+          gridEl.classList.add('hidden');
+          gridEl.classList.remove('grid');
+          emptyEl.classList.remove('hidden');
+
+          if (state.products.length > 0) {
+            document.getElementById('emptyStateTitle').textContent = 'No matching items found';
+            document.getElementById('emptyStateSubtitle').textContent =
+              'Try clearing your search or switching back to All Items.';
+            resetBtn.classList.remove('hidden');
+          } else {
+            document.getElementById('emptyStateTitle').textContent = 'Catalog shelf is being stocked';
+            document.getElementById('emptyStateSubtitle').textContent =
+              'This vendor has not published items yet. Message them on WhatsApp or open the Merchant Desk to add products.';
+            resetBtn.classList.add('hidden');
+          }
+          return;
+        }
+
+        emptyEl.classList.add('hidden');
+        gridEl.classList.remove('hidden');
+        gridEl.classList.add('grid');
+
+        gridEl.innerHTML = filtered
+          .map((item) => {
+            const inStock = Number(item.in_stock) === 1;
+            const qtyInBag = Number(state.bag[item.id] || 0);
+            const imageUrl = escapeHtml(sanitizeMediaUrl(item.image_url, item.image_key));
+
+            return `<article class="flex flex-col justify-between bg-[#FAF8F5] p-3.5 sm:p-4 transition">
+              <div>
+                <div class="relative aspect-square w-full overflow-hidden border hairline-border bg-[#F2EFE9]">
+                  <img
+                    src="${imageUrl}"
+                    alt="${escapeHtml(item.name)}"
+                    loading="lazy"
+                    class="h-full w-full object-cover ${inStock ? '' : 'opacity-55 grayscale'}"
+                  />
+                  <div class="absolute left-2 top-2 flex flex-wrap gap-1">
+                    <span class="border hairline-border bg-[#FAF8F5]/95 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#5C5A54]">
+                      ${escapeHtml(item.category || 'General')}
+                    </span>
+                  </div>
+                  ${
+                    !inStock
+                      ? `<div class="absolute right-2 top-2 bg-[#141413] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-widest text-[#FAF8F5]">
+                          Sold Out
+                        </div>`
+                      : ''
+                  }
+                </div>
+
+                <div class="mt-3">
+                  <h3 class="font-serif-editorial text-base font-semibold leading-snug text-[#141413] sm:text-lg">
+                    ${escapeHtml(item.name)}
+                  </h3>
+                  ${
+                    item.description
+                      ? `<p class="mt-1 line-clamp-2 text-xs leading-relaxed text-[#5C5A54]">${escapeHtml(
+                          item.description
+                        )}</p>`
+                      : ''
+                  }
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t hairline-border flex flex-col gap-2.5">
+                <div class="flex items-baseline justify-between">
+                  <span class="tabular-price text-base font-bold text-[#141413] sm:text-lg">
+                    ${formatNaira(item.price_naira)}
+                  </span>
+                  <span class="text-[11px] font-medium ${
+                    inStock ? 'text-emerald-800' : 'text-stone-400'
+                  }">
+                    ${inStock ? 'Available' : 'Out of stock'}
+                  </span>
+                </div>
+
+                ${
+                  !inStock
+                    ? `<button
+                        type="button"
+                        disabled
+                        class="w-full cursor-not-allowed border hairline-border bg-[#F2EFE9] py-2 text-xs font-semibold uppercase tracking-wider text-stone-400"
+                      >
+                        Sold Out
+                      </button>`
+                    : qtyInBag > 0
+                    ? `<div class="flex items-center justify-between border border-[#141413] bg-white">
+                        <button
+                          type="button"
+                          data-action="dec"
+                          data-id="${escapeHtml(item.id)}"
+                          class="px-3.5 py-1.5 text-sm font-bold text-[#141413] hover:bg-[#F2EFE9]"
+                          aria-label="Decrease quantity"
+                        >&minus;</button>
+                        <span class="tabular-price text-xs font-bold text-[#141413]">${qtyInBag} in bag</span>
+                        <button
+                          type="button"
+                          data-action="inc"
+                          data-id="${escapeHtml(item.id)}"
+                          class="px-3.5 py-1.5 text-sm font-bold text-[#141413] hover:bg-[#F2EFE9]"
+                          aria-label="Increase quantity"
+                        >+</button>
+                      </div>`
+                    : `<button
+                        type="button"
+                        data-action="add"
+                        data-id="${escapeHtml(item.id)}"
+                        class="btn-accent w-full py-2 text-xs font-semibold uppercase tracking-wider transition"
+                      >
+                        + Add to Bag
+                      </button>`
+                }
+              </div>
+            </article>`;
+          })
+          .join('');
+
+        gridEl.querySelectorAll('button[data-action]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-id');
+            const action = btn.getAttribute('data-action');
+            if (action === 'add' || action === 'inc') {
+              updateItemQuantity(id, 1);
+            } else if (action === 'dec') {
+              updateItemQuantity(id, -1);
+            }
+          });
+        });
+      }
+
+      function renderBagSummary() {
+        const stickyBar = document.getElementById('stickyBagBar');
+        const stickyCount = document.getElementById('stickyBagCount');
+        const stickySubtotal = document.getElementById('stickyBagSubtotal');
+        const bagList = document.getElementById('bagItemsList');
+        const drawerTotal = document.getElementById('drawerTotalNaira');
+
+        let totalCount = 0;
+        let totalNaira = 0;
+        const rowsHtml = [];
+
+        Object.keys(state.bag).forEach((pid) => {
+          const qty = Number(state.bag[pid] || 0);
+          const product = state.products.find((p) => p.id === pid);
+          if (!product || Number(product.in_stock) !== 1 || qty <= 0) return;
+
+          const lineTotal = qty * Number(product.price_naira || 0);
+          totalCount += qty;
+          totalNaira += lineTotal;
+
+          rowsHtml.push(`
+            <div class="flex items-center justify-between gap-3 p-3.5">
+              <div class="min-w-0 flex-1">
+                <p class="font-serif-editorial text-sm font-semibold text-[#141413] truncate">
+                  ${escapeHtml(product.name)}
+                </p>
+                <p class="tabular-price text-xs text-[#5C5A54]">
+                  ${formatNaira(product.price_naira)} each &times; ${qty} = <strong class="text-[#141413]">${formatNaira(lineTotal)}</strong>
+                </p>
+              </div>
+              <div class="flex items-center border hairline-border bg-[#FAF8F5]">
+                <button
+                  type="button"
+                  data-bag-dec="${escapeHtml(product.id)}"
+                  class="px-2.5 py-1 text-sm font-bold text-[#141413] hover:bg-[#E2DDD3]"
+                >&minus;</button>
+                <span class="tabular-price px-2.5 text-xs font-bold">${qty}</span>
+                <button
+                  type="button"
+                  data-bag-inc="${escapeHtml(product.id)}"
+                  class="px-2.5 py-1 text-sm font-bold text-[#141413] hover:bg-[#E2DDD3]"
+                >+</button>
+              </div>
+            </div>
+          `);
+        });
+
+        stickyCount.textContent = `${totalCount} item${totalCount === 1 ? '' : 's'}`;
+        stickySubtotal.textContent = formatNaira(totalNaira);
+        drawerTotal.textContent = formatNaira(totalNaira);
+
+        if (totalCount > 0) {
+          stickyBar.classList.remove('hidden');
+          bagList.innerHTML = rowsHtml.join('');
+        } else {
+          stickyBar.classList.add('hidden');
+          bagList.innerHTML = `<div class="p-6 text-center text-xs text-[#5C5A54]">Your order bag is empty.</div>`;
+          document.getElementById('bagDrawerOverlay').classList.add('hidden');
+        }
+
+        bagList.querySelectorAll('button[data-bag-inc]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            updateItemQuantity(btn.getAttribute('data-bag-inc'), 1);
+          });
+        });
+        bagList.querySelectorAll('button[data-bag-dec]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            updateItemQuantity(btn.getAttribute('data-bag-dec'), -1);
+          });
+        });
+      }
+
+      function buildWhatsappOrderUrl() {
+        if (!state.store) return '#';
+        const lines = [];
+        lines.push(`Hello *${state.store.name}*, I would like to place an order from your catalog:`);
+        lines.push('');
+
+        let totalNaira = 0;
+        let index = 1;
+        Object.keys(state.bag).forEach((pid) => {
+          const qty = Number(state.bag[pid] || 0);
+          const product = state.products.find((p) => p.id === pid);
+          if (!product || Number(product.in_stock) !== 1 || qty <= 0) return;
+
+          const lineTotal = qty * Number(product.price_naira || 0);
+          totalNaira += lineTotal;
+          lines.push(
+            `${index}. ${qty}x ${product.name} @ ${formatNaira(product.price_naira)} = *${formatNaira(lineTotal)}*`
+          );
+          index += 1;
+        });
+
+        lines.push('');
+        lines.push(`*Total Order Value: ${formatNaira(totalNaira)}*`);
+
+        const buyerName = document.getElementById('buyerNameInput').value.trim();
+        const buyerLocation = document.getElementById('buyerLocationInput').value.trim();
+        const buyerNote = document.getElementById('buyerNoteInput').value.trim();
+
+        if (buyerName || buyerLocation || buyerNote) {
+          lines.push('');
+          if (buyerName) lines.push(`Customer: ${buyerName}`);
+          if (buyerLocation) lines.push(`Delivery / Town: ${buyerLocation}`);
+          if (buyerNote) lines.push(`Note: ${buyerNote}`);
+        }
+
+        lines.push('');
+        lines.push('Please confirm availability and payment transfer details.');
+
+        const phone = String(state.store.whatsapp || '').replace(/\D/g, '');
+        return `https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`;
+      }
+
+      async function loadStorefront() {
+        detectTenantContext();
+        const params = new URLSearchParams();
+        if (state.slug) {
+          params.set('slug', state.slug);
+        } else if (state.domain) {
+          params.set('domain', state.domain);
+        }
+
+        try {
+          const res = await fetch(`/api/store-data?${params.toString()}`);
+          const data = await parseApiJson(res);
+          document.getElementById('loadingGridState').classList.add('hidden');
+
+          if (!res.ok || !data.store) {
+            document.getElementById('storeNameHeading').textContent = 'Storefront Not Found';
+            document.getElementById('storeTaglineText').textContent =
+              data.error || 'Verify the storefront link or create a new store at /create.';
+            document.getElementById('emptyCatalogState').classList.remove('hidden');
+            return;
+          }
+
+          state.store = data.store;
+          state.slug = data.store.slug;
+          state.products = Array.isArray(data.products) ? data.products : [];
+
+          const safeAccent = sanitizeAccentColor(data.store.accent_color || data.store.theme_color);
+          document.documentElement.style.setProperty('--store-accent', safeAccent);
+
+          document.title = `${data.store.name} | Official WhatsApp Catalog`;
+          document.getElementById('storeNameHeading').textContent = data.store.name;
+          document.getElementById('storeTaglineText').textContent =
+            data.store.tagline || 'Browse verified items and send your order directly to our WhatsApp desk.';
+          document.getElementById('storeDomainBadge').textContent = data.store.custom_domain
+            ? `${data.store.custom_domain} / Direct Catalog`
+            : `Store ID: /s/${data.store.slug}`;
+
+          const cleanPhone = String(data.store.whatsapp || '').replace(/\D/g, '');
+          const enquiryUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(
+            `Hello ${data.store.name}, I am browsing your online catalog and have an enquiry.`
+          )}`;
+          document.getElementById('directWhatsappBtn').href = enquiryUrl;
+          document.getElementById('emptyWhatsappLink').href = enquiryUrl;
+
+          const isCustomPath = !window.location.pathname.startsWith('/s/');
+          document.getElementById('adminShortcutLink').href = isCustomPath
+            ? `/admin?slug=${encodeURIComponent(data.store.slug)}`
+            : `/s/${encodeURIComponent(data.store.slug)}/admin`;
+
+          if (data.subscription_expired || data.store.status === 'expired') {
+            document.getElementById('productGrid').classList.add('hidden');
+            document.getElementById('stickyBagBar').classList.add('hidden');
+            document.getElementById('catalogCountLabel').textContent = 'Storefront paused for renewal';
+            document.getElementById('emptyStateTitle').textContent = 'Storefront Subscription Needs Renewal';
+            document.getElementById('emptyStateSubtitle').textContent =
+              'This storefront is temporarily paused because its monthly or quarterly plan has expired. Your uploaded photos and items are still safe, renew now to reopen your shop right away.';
+            const renewLink = document.getElementById('emptyWhatsappLink');
+            renewLink.href = `/start?slug=${encodeURIComponent(data.store.slug)}&renew=1`;
+            renewLink.removeAttribute('target');
+            renewLink.textContent = 'Renew Storefront Subscription \u2192';
+            document.getElementById('resetFilterBtn').classList.add('hidden');
+            document.getElementById('emptyCatalogState').classList.remove('hidden');
+            return;
+          }
+
+          if (data.subscription_pending || data.store.status === 'pending') {
+            document.getElementById('productGrid').classList.add('hidden');
+            document.getElementById('stickyBagBar').classList.add('hidden');
+            document.getElementById('catalogCountLabel').textContent = 'Awaiting activation';
+            document.getElementById('emptyStateTitle').textContent = 'Storefront Activation Pending';
+            document.getElementById('emptyStateSubtitle').textContent =
+              'If you just sent your transfer to Zenith Bank (4217250634, Ovedhe Benjamin), send your receipt on WhatsApp (+2349139239161) for activation, or complete setup below.';
+            const finishLink = document.getElementById('emptyWhatsappLink');
+            finishLink.href = `/start?slug=${encodeURIComponent(data.store.slug)}`;
+            finishLink.removeAttribute('target');
+            finishLink.textContent = 'Complete Storefront Setup \u2192';
+            document.getElementById('resetFilterBtn').classList.add('hidden');
+            document.getElementById('emptyCatalogState').classList.remove('hidden');
+            return;
+          }
+
+          loadBagFromStorage();
+          renderCategoryPills();
+          renderCatalogGrid();
+          renderBagSummary();
+        } catch (err) {
+          document.getElementById('loadingGridState').classList.add('hidden');
+          document.getElementById('storeNameHeading').textContent = 'Connection Interrupted';
+          document.getElementById('storeTaglineText').textContent =
+            'Could not load the store catalog. Please check your mobile data connection and refresh.';
+        }
+      }
+
+      // Wire UI Events
+      document.getElementById('catalogSearchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value.trim();
+        renderCatalogGrid();
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        state.activeCategory = 'ALL';
+        state.searchQuery = '';
+        document.getElementById('catalogSearchInput').value = '';
+        renderCategoryPills();
+        renderCatalogGrid();
+      });
+
+      document.getElementById('openBagDrawerBtn').addEventListener('click', () => {
+        document.getElementById('bagDrawerOverlay').classList.remove('hidden');
+      });
+
+      document.getElementById('closeBagDrawerBtn').addEventListener('click', () => {
+        document.getElementById('bagDrawerOverlay').classList.add('hidden');
+      });
+
+      document.getElementById('bagDrawerOverlay').addEventListener('click', (e) => {
+        if (e.target.id === 'bagDrawerOverlay') {
+          document.getElementById('bagDrawerOverlay').classList.add('hidden');
+        }
+      });
+
+      document.getElementById('clearBagBtn').addEventListener('click', () => {
+        state.bag = {};
+        saveBagToStorage();
+        renderCatalogGrid();
+        renderBagSummary();
+      });
+
+      document.getElementById('whatsappCheckoutBtn').addEventListener('click', () => {
+        const url = buildWhatsappOrderUrl();
+        if (url && url !== '#') {
+          window.open(url, '_blank', 'noopener');
+        }
+      });
+
+      loadStorefront();
+    })();
+  </script>
+</body>
+</html>

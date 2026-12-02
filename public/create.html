@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator Provisioning Console | Delta Storefront Platform</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF8F5;
+      --ink: #141413;
+      --ink-muted: #5C5A54;
+      --hairline: #E2DDD3;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .hairline-border {
+      border-color: var(--hairline);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16 antialiased">
+
+  <!-- Operator Header -->
+  <header class="border-b hairline-border bg-[#F4F1EA] px-4 py-3.5">
+    <div class="mx-auto flex max-w-4xl items-center justify-between">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#5C5A54]">
+          Multi-Tenant Operator Desk
+        </p>
+        <h1 class="font-serif-editorial text-xl font-semibold text-[#141413]">
+          Tenant Provisioning Console
+        </h1>
+      </div>
+      <a
+        href="index.html"
+        class="border hairline-border bg-white px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#141413] hover:bg-[#FAF8F5]"
+      >
+        &larr; Directory Home
+      </a>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-4xl px-4 py-8">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+
+      <!-- Provisioning Form Column -->
+      <section class="lg:col-span-7 border hairline-border bg-white p-6">
+        <div class="border-b hairline-border pb-3 mb-5">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-[#5C5A54]">Step 1: Tenant Configuration</p>
+          <h2 class="font-serif-editorial text-2xl font-semibold text-[#141413]">
+            Provision New Vendor Storefront
+          </h2>
+          <p class="mt-1 text-xs text-[#5C5A54]">
+            Onboard a merchant in Ozoro, Ughelli, Warri, or anywhere in Nigeria. Local phone numbers are normalized to 234 format automatically.
+          </p>
+        </div>
+
+        <div
+          id="operatorAlertBox"
+          class="mb-5 hidden border border-red-800 bg-red-50 px-4 py-3 text-xs font-semibold text-red-900"
+        ></div>
+
+        <form id="provisionStoreForm" class="space-y-4">
+          <!-- Operator MASTER_SECRET -->
+          <div class="border hairline-border bg-[#F4F1EA] p-3.5">
+            <label for="masterSecretInput" class="block text-xs font-bold uppercase tracking-wider text-[#141413] mb-1">
+              Operator MASTER_SECRET
+            </label>
+            <input
+              id="masterSecretInput"
+              type="password"
+              required
+              placeholder="Enter platform MASTER_SECRET"
+              class="w-full border hairline-border bg-white px-3 py-2 text-sm font-mono text-[#141413] focus:border-[#141413] focus:outline-none"
+            >
+            <p class="mt-1 text-[11px] text-[#5C5A54]">
+              Verified against your configured <code class="font-mono">MASTER_SECRET</code> environment variable.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="storeNameInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                Business / Store Name
+              </label>
+              <input
+                id="storeNameInput"
+                type="text"
+                required
+                placeholder="e.g. Efe Luxury Hair, Warri"
+                class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              >
+            </div>
+
+            <div>
+              <label for="storeSlugInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                Store Path Slug (/s/:slug)
+              </label>
+              <input
+                id="storeSlugInput"
+                type="text"
+                required
+                placeholder="e.g. efe-hair"
+                class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 font-mono text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="storeWhatsappInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                Vendor WhatsApp Number
+              </label>
+              <input
+                id="storeWhatsappInput"
+                type="text"
+                required
+                placeholder="e.g. 0803 123 4567"
+                class="tabular-nums w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              >
+              <p id="phoneNormalizedPreview" class="mt-1 text-[11px] font-mono text-emerald-800">
+                Supports 080, 081, 090, 091, 070, +234
+              </p>
+            </div>
+
+            <div>
+              <label for="storePinInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                Vendor Admin PIN (4 to 8 chars)
+              </label>
+              <input
+                id="storePinInput"
+                type="text"
+                required
+                minlength="4"
+                maxlength="12"
+                placeholder="e.g. 4820"
+                class="tabular-nums w-full border hairline-border bg-[#FAF8F5] px-3 py-2 font-mono text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="storeCustomDomainInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                Custom Domain (Optional)
+              </label>
+              <input
+                id="storeCustomDomainInput"
+                type="text"
+                placeholder="e.g. efehair.com.ng"
+                class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 font-mono text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              >
+            </div>
+
+            <div>
+              <label for="storeThemeColorInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                Storefront Accent Color
+              </label>
+              <div class="flex items-center gap-2">
+                <input
+                  id="storeThemeColorPicker"
+                  type="color"
+                  value="#0f766e"
+                  class="h-9 w-12 cursor-pointer border hairline-border bg-white p-0.5"
+                >
+                <input
+                  id="storeThemeColorInput"
+                  type="text"
+                  value="#0f766e"
+                  class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 font-mono text-sm text-[#141413]"
+                >
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="storeTaglineInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+              Town, Address &amp; Delivery Note
+            </label>
+            <input
+              id="storeTaglineInput"
+              type="text"
+              placeholder="e.g. Same-day delivery across Effurun, Jakpa Road, and Airport Road, Warri"
+              class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+            >
+          </div>
+
+          <button
+            id="createStoreSubmitBtn"
+            type="submit"
+            class="w-full bg-[#141413] py-3.5 text-xs font-semibold uppercase tracking-widest text-[#FAF8F5] transition hover:bg-stone-800"
+          >
+            Provision Storefront &rarr;
+          </button>
+        </form>
+      </section>
+
+      <!-- Handover Receipt & Active Tenant Ledger Column -->
+      <aside class="lg:col-span-5 space-y-6">
+        <!-- Newly Created Store Handover Card -->
+        <div
+          id="handoverReceiptCard"
+          class="hidden border-2 border-[#141413] bg-white p-5"
+        >
+          <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-800">
+            Storefront Active in D1
+          </p>
+          <h3 id="receiptStoreName" class="font-serif-editorial mt-1 text-xl font-semibold text-[#141413]"></h3>
+
+          <div class="mt-3 space-y-2 border-y hairline-border py-3 text-xs">
+            <div class="flex justify-between gap-2">
+              <span class="text-[#5C5A54]">Buyer Link:</span>
+              <a id="receiptBuyerLink" href="#" class="font-mono font-semibold underline text-[#141413]"></a>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-[#5C5A54]">Vendor Admin:</span>
+              <a id="receiptAdminLink" href="#" class="font-mono font-semibold underline text-[#141413]"></a>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-[#5C5A54]">WhatsApp (234):</span>
+              <span id="receiptWhatsapp" class="font-mono font-semibold text-[#141413]"></span>
+            </div>
+            <div class="flex justify-between gap-2">
+              <span class="text-[#5C5A54]">Admin PIN:</span>
+              <span id="receiptPin" class="font-mono font-semibold text-[#141413]"></span>
+            </div>
+          </div>
+
+          <label class="block mt-3 text-[11px] font-semibold uppercase tracking-wider text-[#5C5A54]">
+            Copyable WhatsApp Onboarding Message for Merchant
+          </label>
+          <textarea
+            id="receiptWhatsappMessage"
+            rows="5"
+            readonly
+            class="mt-1 w-full border hairline-border bg-[#FAF8F5] p-2.5 font-mono text-xs text-[#141413]"
+          ></textarea>
+          <button
+            id="copyHandoverBtn"
+            type="button"
+            class="mt-2 w-full border border-[#141413] bg-[#FAF8F5] py-2 text-xs font-semibold uppercase tracking-wider text-[#141413] hover:bg-[#E2DDD3]"
+          >
+            Copy Onboarding Slip
+          </button>
+        </div>
+
+        <!-- Existing Tenants List -->
+        <div class="border hairline-border bg-white p-5">
+          <div class="border-b hairline-border pb-2.5 mb-3 flex items-center justify-between">
+            <h3 class="font-serif-editorial text-lg font-semibold text-[#141413]">Active Tenant Directory</h3>
+            <span id="tenantCountBadge" class="font-mono text-xs text-[#5C5A54]">0 stores</span>
+          </div>
+          <div id="tenantListContainer" class="divide-y divide-[#E2DDD3] text-xs"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="mx-auto max-w-4xl border-t hairline-border px-4 py-6 mt-8 text-xs text-[#5C5A54]">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span>ShopLink NG Operator Console</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/privacy" class="underline underline-offset-4 hover:text-[#141413]">Privacy Policy</a>
+        <a href="/terms-of-service" class="underline underline-offset-4 hover:text-[#141413]">Terms of Service</a>
+        <a href="/terms-of-use" class="underline underline-offset-4 hover:text-[#141413]">Terms of Use</a>
+        <a href="/terms-and-conditions" class="underline underline-offset-4 hover:text-[#141413]">Terms and Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      function sanitizeSlug(raw) {
+        return String(raw || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '');
+      }
+
+      function previewNigerianPhone(raw) {
+        let digits = String(raw || '').replace(/\D/g, '');
+        if (digits.startsWith('2340') && digits.length === 14) {
+          digits = '234' + digits.slice(4);
+        } else if (digits.length === 11 && digits.startsWith('0')) {
+          digits = '234' + digits.slice(1);
+        } else if (digits.length === 10 && /^[789][01]\d{8}$/.test(digits)) {
+          digits = '234' + digits;
+        }
+        return digits;
+      }
+
+      let slugManuallyEdited = false;
+      const nameInput = document.getElementById('storeNameInput');
+      const slugInput = document.getElementById('storeSlugInput');
+      const phoneInput = document.getElementById('storeWhatsappInput');
+      const phonePreview = document.getElementById('phoneNormalizedPreview');
+      const colorPicker = document.getElementById('storeThemeColorPicker');
+      const colorText = document.getElementById('storeThemeColorInput');
+
+      slugInput.addEventListener('input', () => {
+        slugManuallyEdited = slugInput.value.trim().length > 0;
+      });
+
+      nameInput.addEventListener('input', () => {
+        if (!slugManuallyEdited) {
+          slugInput.value = sanitizeSlug(nameInput.value);
+        }
+      });
+
+      phoneInput.addEventListener('input', () => {
+        const normalized = previewNigerianPhone(phoneInput.value);
+        if (/^234[789][01]\d{8}$/.test(normalized)) {
+          phonePreview.textContent = `Normalized wa.me format: ${normalized}`;
+          phonePreview.className = 'mt-1 text-[11px] font-mono text-emerald-800 font-semibold';
+        } else {
+          phonePreview.textContent = 'Enter 11-digit Nigerian number (080/081/090/091/070) or 234...';
+          phonePreview.className = 'mt-1 text-[11px] font-mono text-[#5C5A54]';
+        }
+      });
+
+      colorPicker.addEventListener('input', () => {
+        colorText.value = colorPicker.value;
+      });
+      colorText.addEventListener('input', () => {
+        if (/^#[0-9a-fA-F]{6}$/.test(colorText.value.trim())) {
+          colorPicker.value = colorText.value.trim();
+        }
+      });
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      async function parseApiJson(res) {
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (_) {
+          throw new Error(
+            `Server returned HTML instead of JSON (HTTP ${res.status}). Make sure the site is deployed with Netlify Functions (via Git or npx netlify deploy --prod), not static drag-and-drop.`
+          );
+        }
+      }
+
+      async function loadExistingTenants() {
+        const container = document.getElementById('tenantListContainer');
+        try {
+          const res = await fetch('/api/stores');
+          if (!res.ok) {
+            document.getElementById('tenantCountBadge').textContent = '0 stores';
+            container.innerHTML = '';
+            return;
+          }
+          const data = await parseApiJson(res);
+          const stores = (data && data.stores) || [];
+          document.getElementById('tenantCountBadge').textContent = `${stores.length} stores`;
+
+          if (!stores.length) {
+            container.innerHTML = '';
+            return;
+          }
+
+          container.innerHTML = stores
+            .map(
+              (s) => `
+              <div class="py-3 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="font-semibold text-[#141413] truncate">${escapeHtml(s.name)}</p>
+                  <p class="font-mono text-[11px] text-[#5C5A54]">
+                    /s/${escapeHtml(s.slug)} ${s.custom_domain ? `| ${escapeHtml(s.custom_domain)}` : ''}
+                  </p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <a
+                    href="/s/${encodeURIComponent(s.slug)}"
+                    class="border hairline-border bg-[#FAF8F5] px-2.5 py-1 text-[11px] font-semibold text-[#141413] hover:bg-[#E2DDD3]"
+                  >Store</a>
+                  <a
+                    href="/s/${encodeURIComponent(s.slug)}/admin"
+                    class="border hairline-border bg-white px-2.5 py-1 text-[11px] font-semibold text-[#5C5A54] hover:text-[#141413]"
+                  >Admin</a>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        } catch (_) {
+          document.getElementById('tenantCountBadge').textContent = '0 stores';
+          container.innerHTML = '';
+        }
+      }
+
+      document.getElementById('provisionStoreForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const alertBox = document.getElementById('operatorAlertBox');
+        alertBox.classList.add('hidden');
+
+        const submitBtn = document.getElementById('createStoreSubmitBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Provisioning Storefront...';
+
+        const secret = document.getElementById('masterSecretInput').value.trim();
+        const pin = document.getElementById('storePinInput').value.trim();
+
+        const payload = {
+          name: nameInput.value.trim(),
+          slug: sanitizeSlug(slugInput.value),
+          whatsapp: phoneInput.value.trim(),
+          admin_pin: pin,
+          custom_domain: document.getElementById('storeCustomDomainInput').value.trim(),
+          theme_color: colorText.value.trim(),
+          tagline: document.getElementById('storeTaglineInput').value.trim()
+        };
+
+        try {
+          const res = await fetch('/api/stores', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-master-secret': secret
+            },
+            body: JSON.stringify(payload)
+          });
+          const data = await parseApiJson(res);
+          if (!res.ok) {
+            throw new Error(data.error || 'Failed to create store.');
+          }
+
+          const store = data.store;
+          const buyerUrl = `${window.location.origin}/s/${store.slug}`;
+          const adminUrl = `${window.location.origin}/s/${store.slug}/admin`;
+
+          document.getElementById('receiptStoreName').textContent = store.name;
+          const buyerLinkEl = document.getElementById('receiptBuyerLink');
+          buyerLinkEl.href = `/s/${store.slug}`;
+          buyerLinkEl.textContent = `/s/${store.slug}`;
+
+          const adminLinkEl = document.getElementById('receiptAdminLink');
+          adminLinkEl.href = `/s/${store.slug}/admin`;
+          adminLinkEl.textContent = `/s/${store.slug}/admin`;
+
+          document.getElementById('receiptWhatsapp').textContent = store.whatsapp;
+          document.getElementById('receiptPin').textContent = pin;
+
+          const handoverText = [
+            `Welcome to your WhatsApp Catalog, ${store.name}!`,
+            `Customer Storefront: ${buyerUrl}`,
+            store.custom_domain ? `Custom Domain: https://${store.custom_domain}` : null,
+            `Merchant Upload Desk: ${adminUrl}`,
+            `Your Admin PIN: ${pin}`
+          ]
+            .filter(Boolean)
+            .join('\n');
+
+          document.getElementById('receiptWhatsappMessage').value = handoverText;
+          document.getElementById('handoverReceiptCard').classList.remove('hidden');
+
+          nameInput.value = '';
+          slugInput.value = '';
+          phoneInput.value = '';
+          document.getElementById('storePinInput').value = '';
+          document.getElementById('storeCustomDomainInput').value = '';
+          document.getElementById('storeTaglineInput').value = '';
+          slugManuallyEdited = false;
+
+          await loadExistingTenants();
+        } catch (err) {
+          alertBox.textContent = err.message;
+          alertBox.classList.remove('hidden');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Provision Storefront \u2192';
+        }
+      });
+
+      document.getElementById('copyHandoverBtn').addEventListener('click', async () => {
+        const text = document.getElementById('receiptWhatsappMessage').value;
+        try {
+          await navigator.clipboard.writeText(text);
+          document.getElementById('copyHandoverBtn').textContent = 'Copied to Clipboard!';
+          setTimeout(() => {
+            document.getElementById('copyHandoverBtn').textContent = 'Copy Onboarding Slip';
+          }, 2000);
+        } catch (_) {}
+      });
+
+      loadExistingTenants();
+    })();
+  </script>
+</body>
+</html>

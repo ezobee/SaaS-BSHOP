@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Local framework / tooling state
+.wrangler/
+.netlify/
+dist/
+
+# Environment & secrets
+.env
+.env.*
+.dev.vars
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

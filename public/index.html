@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Storefronts for Nigerian Vendors | Sell Faster Without DM Stress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF8F5;
+      --paper-muted: #F3EFE8;
+      --surface: #FFFFFF;
+      --ink: #141413;
+      --ink-muted: #57544E;
+      --hairline: #E2DDD3;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, h4, p, ul {
+      margin: 0;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    .font-serif {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      letter-spacing: -0.02em;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--paper);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      background-color: var(--emerald);
+      display: inline-block;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: #FFFFFF;
+      border-color: var(--emerald);
+    }
+
+    .btn-emerald:hover {
+      background-color: var(--emerald-dark);
+      border-color: var(--emerald-dark);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--paper-muted);
+    }
+
+    .btn-sm {
+      padding: 9px 15px;
+      font-size: 12px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 0 64px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--emerald-dark);
+      margin-bottom: 14px;
+    }
+
+    .hero-title {
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      margin-top: 18px;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-trust {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .hero-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .check-dot {
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    /* Realistic Mobile Phone Preview Mockup */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .phone-frame {
+      width: 100%;
+      max-width: 356px;
+      background-color: var(--paper);
+      border: 2px solid var(--ink);
+      padding: 12px;
+    }
+
+    .phone-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 2px 4px 10px 4px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .phone-url-bar {
+      background-color: var(--paper-muted);
+      border: 1px solid var(--hairline);
+      padding: 5px 10px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .mock-store-head {
+      padding: 8px 4px 12px 4px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .mock-store-tag {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-dark);
+    }
+
+    .mock-store-name {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .mock-store-loc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .mock-pills {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0;
+      overflow-x: auto;
+    }
+
+    .mock-pill {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .mock-pill.active {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .mock-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background-color: var(--hairline);
+      border: 1px solid var(--hairline);
+    }
+
+    .mock-card {
+      background-color: var(--surface);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .mock-img {
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--hairline);
+      background-color: var(--paper-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      text-align: center;
+      position: relative;
+    }
+
+    .mock-img-label {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .mock-img-sub {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .mock-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background-color: var(--paper);
+      border: 1px solid var(--hairline);
+      padding: 2px 5px;
+      font-size: 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .mock-item-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 8px;
+      line-height: 1.3;
+    }
+
+    .mock-item-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .mock-add-btn {
+      margin-top: 8px;
+      width: 100%;
+      border: 1px solid var(--ink);
+      background-color: var(--paper);
+      color: var(--ink);
+      padding: 6px 4px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .mock-add-btn.in-bag {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .mock-bag-bar {
+      margin-top: 10px;
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mock-bag-meta {
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .mock-bag-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A8A29E;
+    }
+
+    .mock-wa-btn {
+      background-color: var(--emerald);
+      color: #FFFFFF;
+      padding: 8px 10px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      border: none;
+      cursor: pointer;
+    }
+
+    .mock-wa-btn:hover {
+      background-color: var(--emerald-dark);
+    }
+
+    /* Section Styling */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .section-head {
+      max-width: 620px;
+      margin-bottom: 36px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* 3 Story Cards */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background-color: var(--hairline);
+      border: 1px solid var(--hairline);
+    }
+
+    .story-card {
+      background-color: var(--surface);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .story-num {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--emerald-dark);
+    }
+
+    .story-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .story-body {
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* How It Works Steps + WhatsApp Preview */
+    .steps-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .steps-list {
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+    }
+
+    .step-row {
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--hairline);
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .step-row:last-child {
+      border-bottom: none;
+    }
+
+    .step-badge {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--ink);
+      background-color: var(--paper);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .step-text {
+      margin-top: 4px;
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    /* Sample WhatsApp Receipt Bubble */
+    .wa-receipt-box {
+      border: 1px solid var(--hairline);
+      background-color: var(--paper-muted);
+      padding: 22px;
+    }
+
+    .wa-receipt-top {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+
+    .wa-bubble {
+      background-color: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--emerald);
+      padding: 16px 18px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .wa-bubble-total {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+      font-weight: 700;
+    }
+
+    /* Honest Pricing Card */
+    .pricing-card {
+      border: 2px solid var(--ink);
+      background-color: var(--surface);
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    .pricing-main {
+      padding: 32px 28px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .pricing-offer-badge {
+      display: inline-block;
+      background-color: var(--emerald-soft);
+      border: 1px solid var(--emerald);
+      color: var(--emerald-dark);
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .pricing-headline {
+      font-size: 30px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .pricing-sub {
+      margin-top: 10px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 520px;
+    }
+
+    .pricing-highlights {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pricing-chip {
+      border: 1px solid var(--hairline);
+      background-color: var(--paper);
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pricing-side {
+      padding: 32px 28px;
+      background-color: var(--paper-muted);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .pricing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .pricing-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 32px 0 48px 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-quiet-link {
+      font-size: 11px;
+      color: #8A857C;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-quiet-link:hover {
+      color: var(--ink);
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .hero {
+        padding: 64px 0 76px 0;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+      .hero-title {
+        font-size: 46px;
+      }
+      .cards-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .steps-layout {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+      .pricing-card {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+      .pricing-main {
+        border-bottom: none;
+        border-right: 1px solid var(--hairline);
+        padding: 40px;
+      }
+      .pricing-side {
+        padding: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="font-serif brand-name">ShopLink NG</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#why-vendors-love-it">Why Vendors Love It</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+
+      <a
+        href="https://wa.me/2349139239161?text=Hello%2C%20I%20want%20to%20set%20up%20my%20WhatsApp%20storefront%20link%20for%20my%20business."
+        target="_blank"
+        rel="noopener"
+        class="btn btn-emerald btn-sm"
+      >
+        Get Your Store
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">For Instagram Vendors, TikTok Sellers, Bakers, Hair Brands &amp; Gadget Shops</p>
+          <h1 class="font-serif hero-title">
+            Stop answering "How much?" 50 times a day in your DMs.
+          </h1>
+          <p class="hero-sub">
+            Give your customers one clean link where they can see your prices, pick what they want, and send their full order straight to your WhatsApp in seconds.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              href="https://wa.me/2349139239161?text=Hello%2C%20I%20saw%20your%20WhatsApp%20storefront%20page%20and%20I%20would%20like%20to%20request%20a%20store%20for%20my%20business."
+              target="_blank"
+              rel="noopener"
+              class="btn btn-emerald"
+            >
+              Request Your Store on WhatsApp &rarr;
+            </a>
+            <a href="#how-it-works" class="btn btn-outline">
+              See How It Works
+            </a>
+          </div>
+
+          <div class="hero-trust">
+            <span><strong class="check-dot">&#10003;</strong> Ready in 24 hours</span>
+            <span><strong class="check-dot">&#10003;</strong> Manage everything from your phone</span>
+            <span><strong class="check-dot">&#10003;</strong> Zero monthly hosting fees</span>
+          </div>
+        </div>
+
+        <!-- Realistic Mobile Phone Preview Card -->
+        <div class="phone-wrap">
+          <div class="phone-frame" aria-label="Sample mobile storefront preview">
+            <div class="phone-status">
+              <span>9:41</span>
+              <span>4G &bull; 100%</span>
+            </div>
+
+            <div class="phone-url-bar">
+              aminasluxehair.com.ng
+            </div>
+
+            <div class="mock-store-head">
+              <p class="mock-store-tag">Live Store Preview</p>
+              <h2 class="font-serif mock-store-name">Amina's Luxe Hair</h2>
+              <p class="mock-store-loc">Warri, Ughelli &amp; Nationwide Waybill</p>
+            </div>
+
+            <div class="mock-pills">
+              <span class="mock-pill active">All Items</span>
+              <span class="mock-pill">Bone Straight</span>
+              <span class="mock-pill">HD Wigs</span>
+              <span class="mock-pill">Closures</span>
+            </div>
+
+            <div class="mock-grid">
+              <div class="mock-card">
+                <div>
+                  <div class="mock-img">
+                    <span class="mock-badge">Wigs</span>
+                    <span class="mock-img-label">24" Bone Straight</span>
+                    <span class="mock-img-sub">Double Drawn</span>
+                  </div>
+                  <p class="mock-item-title">24" Bone Straight Wig</p>
+                  <p class="mock-item-price tabular-nums">&#8358;145,000</p>
+                </div>
+                <button
+                  type="button"
+                  id="mockBtn1"
+                  class="mock-add-btn in-bag"
+                  data-price="145000"
+                  data-selected="1"
+                >
+                  &#10003; In Bag
+                </button>
+              </div>
+
+              <div class="mock-card">
+                <div>
+                  <div class="mock-img">
+                    <span class="mock-badge">Frontal</span>
+                    <span class="mock-img-label">HD Lace 13x4</span>
+                    <span class="mock-img-sub">Pre-Plucked</span>
+                  </div>
+                  <p class="mock-item-title">HD Lace Frontal 13x4</p>
+                  <p class="mock-item-price tabular-nums">&#8358;68,000</p>
+                </div>
+                <button
+                  type="button"
+                  id="mockBtn2"
+                  class="mock-add-btn"
+                  data-price="68000"
+                  data-selected="0"
+                >
+                  + Add to Bag
+                </button>
+              </div>
+            </div>
+
+            <div class="mock-bag-bar">
+              <div class="mock-bag-meta">
+                <p class="mock-bag-label">Customer Bag</p>
+                <p id="mockBagSummary" class="tabular-nums"><strong>1 item</strong> &bull; &#8358;145,000</p>
+              </div>
+              <a
+                href="https://wa.me/2349139239161?text=Hello%2C%20I%20love%20the%20mobile%20storefront%20preview%20and%20want%20one%20for%20my%20business."
+                target="_blank"
+                rel="noopener"
+                class="mock-wa-btn"
+              >
+                Send Order to WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Why Vendors Love It -->
+    <section id="why-vendors-love-it" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Why Vendors Love It</p>
+          <h2 class="font-serif section-title">
+            Built for how Nigerian businesses actually sell every day.
+          </h2>
+          <p class="section-desc">
+            Whether you sell hair in Warri, cakes in Ughelli, gadgets in Ozoro, or thrift wear on TikTok, your buyers want clear prices and fast replies.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="story-card">
+            <span class="story-num">01 / Better Conversions</span>
+            <h3 class="font-serif story-title">No More Ghosted DMs</h3>
+            <p class="story-body">
+              Buyers see clear Naira prices and photos right away instead of waiting hours for a reply and losing interest. Serious customers message you ready to pay, not just asking for pictures.
+            </p>
+          </article>
+
+          <article class="story-card">
+            <span class="story-num">02 / Full Independence</span>
+            <h3 class="font-serif story-title">Update Your Shop From Your Phone</h3>
+            <p class="story-body">
+              Sold out of an item or got new stock? Snap a photo, type the price, and post it live in 10 seconds without calling any developer. You can mark items sold out with one tap and turn them back on when you restock.
+            </p>
+          </article>
+
+          <article class="story-card">
+            <span class="story-num">03 / Built for Local Data</span>
+            <h3 class="font-serif story-title">Works Fast Even on Poor Network</h3>
+            <p class="story-body">
+              Photos load quickly on any phone, so customers on slow data never give up before seeing your best items. Your store opens smoothly right from Instagram, TikTok, or your WhatsApp Status.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. How Your Customer Orders in 3 Easy Steps -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Simple From First Click to Payment</p>
+          <h2 class="font-serif section-title">
+            How Your Customer Orders in 3 Easy Steps
+          </h2>
+          <p class="section-desc">
+            No passwords for buyers to remember, no confusing forms, and no middlemen holding your money. Every order lands straight in your WhatsApp chat.
+          </p>
+        </div>
+
+        <div class="steps-layout">
+          <div class="steps-list">
+            <div class="step-row">
+              <div class="step-badge">1</div>
+              <div>
+                <h3 class="step-title">Share your one clean store link</h3>
+                <p class="step-text">
+                  You drop your store link in your Instagram bio, TikTok profile, or WhatsApp Status whenever new stock lands.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-badge">2</div>
+              <div>
+                <h3 class="step-title">Customers pick items and add their delivery landmark</h3>
+                <p class="step-text">
+                  Customers browse your items, add what they want to their bag, and enter their name and delivery landmark.
+                </p>
+              </div>
+            </div>
+
+            <div class="step-row">
+              <div class="step-badge">3</div>
+              <div>
+                <h3 class="step-title">Receive a neat order message in WhatsApp</h3>
+                <p class="step-text">
+                  You receive a neat, ready-to-confirm Naira order message right inside your WhatsApp chat, so you just send your account details and dispatch.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="wa-receipt-box" aria-label="Sample WhatsApp order message">
+            <p class="wa-receipt-top">What Lands in Your WhatsApp Chat</p>
+            <div class="wa-bubble">
+              <p><strong>Hello Amina's Luxe Hair,</strong> I would like to place an order from your catalog:</p>
+              <p style="margin-top: 8px;" class="tabular-nums">
+                1. 1x 24" Bone Straight Wig = <strong>&#8358;145,000</strong><br>
+                2. 1x HD Lace Frontal 13x4 = <strong>&#8358;68,000</strong>
+              </p>
+              <p class="wa-bubble-total tabular-nums">
+                Total Order Value: &#8358;213,000
+              </p>
+              <p style="margin-top: 8px; color: #57544E; font-size: 12px;">
+                Customer: Blessing O.<br>
+                Delivery: Jakpa Junction, Warri<br>
+                Please send your transfer details.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Simple, Honest Pricing Card -->
+    <section id="pricing" class="section" style="border-bottom: none;">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Simple, Honest Pricing</p>
+          <h2 class="font-serif section-title">
+            Pick the plan that fits your business today.
+          </h2>
+          <p class="section-desc">
+            Pay once and never worry about monthly hosting bills again, or start with a smaller upfront fee on our monthly or quarterly plan.
+          </p>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-main">
+            <span class="pricing-offer-badge">Model A: Most Popular</span>
+            <h3 class="font-serif pricing-headline tabular-nums">
+              &#8358;45,000 One-Time Setup
+            </h3>
+            <p class="pricing-sub">
+              Lifetime free store link with zero monthly hosting fees. Pay once online and your shop stays live without recurring server bills.
+            </p>
+
+            <div class="pricing-highlights">
+              <span class="pricing-chip">Ready in 24 hours</span>
+              <span class="pricing-chip">Zero monthly hosting fees</span>
+              <span class="pricing-chip">Full phone control</span>
+            </div>
+
+            <div style="margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--hairline);">
+              <p class="eyebrow" style="margin-bottom: 6px;">Model B: Low Upfront Plan</p>
+              <p class="tabular-nums" style="font-size: 16px; font-weight: 700; color: var(--ink);">
+                &#8358;10,000 Setup + &#8358;5,000/month (or &#8358;15,000/quarter)
+              </p>
+              <p style="font-size: 13px; color: var(--ink-muted); margin-top: 4px;">
+                Same fast storefront and phone upload dashboard with flexible monthly or quarterly renewal.
+              </p>
+            </div>
+          </div>
+
+          <div class="pricing-side">
+            <div>
+              <p class="eyebrow" style="margin-bottom: 10px;">Optional Add-Ons</p>
+              <ul class="pricing-list">
+                <li><span class="check-dot">&#10003;</span> <strong>Custom .com.ng Domain + Free Custom Email (+&#8358;28,000/yr):</strong> Branded web address with free Gmail forwarding and replies, or Zoho Mail setup.</li>
+                <li><span class="check-dot">&#10003;</span> <strong>Done-For-You 25-Item Upload (+&#8358;10,000):</strong> Send your photos on WhatsApp and we stock your shop for you.</li>
+                <li><span class="check-dot">&#10003;</span> <strong>Brand Flyer or QR Counter Stand (+&#8358;5,000 to &#8358;10,000):</strong> Ready for WhatsApp Status or your shop counter.</li>
+              </ul>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+              <a
+                href="start.html"
+                class="btn btn-emerald"
+                style="width: 100%;"
+              >
+                Choose Plan &amp; Start Now &rarr;
+              </a>
+              <a
+                href="https://wa.me/2349139239161?text=Hello%2C%20I%20want%20to%20get%20the%20WhatsApp%20storefront%20setup%20for%20my%20business.%20How%20do%20we%20start%3F"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-outline"
+                style="width: 100%;"
+              >
+                Request Your Store on WhatsApp
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Editorial Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        ShopLink NG, helping independent vendors across Ozoro, Ughelli, Warri, and Nigeria close more WhatsApp orders with less stress.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px;">
+        <a href="/privacy" class="footer-quiet-link">Privacy Policy</a>
+        <a href="/terms-of-service" class="footer-quiet-link">Terms of Service</a>
+        <a href="/terms-of-use" class="footer-quiet-link">Terms of Use</a>
+        <a href="/terms-and-conditions" class="footer-quiet-link">Terms and Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const formatter = new Intl.NumberFormat('en-NG');
+      const btn1 = document.getElementById('mockBtn1');
+      const btn2 = document.getElementById('mockBtn2');
+      const summary = document.getElementById('mockBagSummary');
+
+      function updateMockBag() {
+        const items = [btn1, btn2].filter((b) => b.getAttribute('data-selected') === '1');
+        const total = items.reduce((sum, b) => sum + Number(b.getAttribute('data-price') || 0), 0);
+        const countLabel = items.length === 1 ? '1 item' : items.length + ' items';
+        summary.innerHTML = '<strong>' + countLabel + '</strong> &bull; \u20A6' + formatter.format(total);
+      }
+
+      [btn1, btn2].forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isSelected = btn.getAttribute('data-selected') === '1';
+          if (isSelected) {
+            btn.setAttribute('data-selected', '0');
+            btn.classList.remove('in-bag');
+            btn.textContent = '+ Add to Bag';
+          } else {
+            btn.setAttribute('data-selected', '1');
+            btn.classList.add('in-bag');
+            btn.textContent = '\u2713 In Bag';
+          }
+          updateMockBag();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "shoplink-whatsapp-storefront",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Multi-tenant WhatsApp storefront and mobile catalog SaaS on Netlify, Turso (libSQL), and Cloudflare R2",
+  "scripts": {
+    "dev": "npx netlify dev",
+    "check": "node --check netlify/functions/api.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

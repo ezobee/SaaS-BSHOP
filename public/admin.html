@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>Merchant Mobile Desk</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF8F5;
+      --ink: #141413;
+      --ink-muted: #5C5A54;
+      --hairline: #E2DDD3;
+      --accent: #0f766e;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+    }
+
+    .font-serif-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hairline-border {
+      border-color: var(--hairline);
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-16 antialiased">
+
+  <!-- Top Utility Bar -->
+  <header class="border-b hairline-border bg-[#F4F1EA] px-4 py-3">
+    <div class="mx-auto flex max-w-3xl items-center justify-between">
+      <div>
+        <p class="text-[10px] font-bold uppercase tracking-widest text-[#5C5A54]">Merchant Inventory Desk</p>
+        <h1 id="adminStoreName" class="font-serif-editorial text-lg font-semibold text-[#141413]">
+          Loading Store...
+        </h1>
+      </div>
+      <div class="flex items-center gap-2">
+        <a
+          id="viewLiveStoreBtn"
+          href="/"
+          class="border hairline-border bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#141413] hover:bg-[#FAF8F5]"
+        >
+          View Storefront &nearr;
+        </a>
+        <button
+          id="lockSessionBtn"
+          type="button"
+          class="hidden border hairline-border bg-[#141413] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F5]"
+        >
+          Lock PIN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-3xl px-4 py-6">
+    <!-- Status Notification Banner -->
+    <div
+      id="statusToast"
+      class="mb-5 hidden border border-[#141413] bg-white px-4 py-3 text-xs font-medium text-[#141413]"
+    ></div>
+
+    <!-- PIN Lock Screen -->
+    <section
+      id="pinLockSection"
+      class="mx-auto max-w-md border hairline-border bg-white p-6 my-6"
+    >
+      <p class="text-[11px] font-bold uppercase tracking-widest text-[#5C5A54]">PIN Authentication</p>
+      <h2 class="font-serif-editorial mt-1 text-2xl font-semibold text-[#141413]">
+        Unlock Merchant Desk
+      </h2>
+      <p id="pinStoreContextLabel" class="mt-1 text-xs text-[#5C5A54]">
+        Enter your store Admin PIN to upload products, toggle stock, or update prices.
+      </p>
+
+      <form id="pinVerifyForm" class="mt-5 space-y-4">
+        <div>
+          <label for="adminPinInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1.5">
+            Store Admin PIN
+          </label>
+          <input
+            id="adminPinInput"
+            type="password"
+            inputmode="numeric"
+            autocomplete="current-password"
+            placeholder="Enter 4 to 8 digit PIN (Demo: 1234)"
+            required
+            class="w-full border hairline-border bg-[#FAF8F5] px-3.5 py-2.5 text-base tracking-widest text-[#141413] focus:border-[#141413] focus:outline-none"
+          >
+        </div>
+        <button
+          id="pinSubmitBtn"
+          type="submit"
+          class="w-full bg-[#141413] py-3 text-xs font-semibold uppercase tracking-widest text-[#FAF8F5] transition hover:bg-stone-800"
+        >
+          Unlock Workspace
+        </button>
+      </form>
+    </section>
+
+    <!-- Authenticated Merchant Workspace -->
+    <div id="merchantWorkspace" class="hidden space-y-8">
+
+      <!-- Quick Share & Store Info Strip -->
+      <section class="border hairline-border bg-white p-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-wider text-[#5C5A54]">Shareable WhatsApp Status Link</p>
+            <p id="publicLinkDisplay" class="mt-0.5 font-mono text-xs font-semibold text-[#141413] break-all"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="copyStoreLinkBtn"
+              type="button"
+              class="border hairline-border bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#141413] hover:bg-[#F2EFE9]"
+            >
+              Copy Link
+            </button>
+            <button
+              id="refreshCatalogBtn"
+              type="button"
+              class="border hairline-border bg-white px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#5C5A54] hover:text-[#141413]"
+            >
+              Refresh (Fresh)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add New Product Form with Client-Side Canvas WebP Compression -->
+      <section class="border hairline-border bg-white p-5">
+        <div class="border-b hairline-border pb-3 mb-4 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#5C5A54]">New Catalog Entry</p>
+            <h2 class="font-serif-editorial text-xl font-semibold text-[#141413]">Add Product or Service</h2>
+          </div>
+          <span class="border hairline-border bg-[#FAF8F5] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#5C5A54]">
+            Auto WebP &le; 800px
+          </span>
+        </div>
+
+        <form id="createProductForm" class="space-y-4">
+          <!-- Photo Picker + Live WebP Compression Telemetry -->
+          <div class="border hairline-border bg-[#FAF8F5] p-4">
+            <label for="productImageInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-2">
+              1. Product Photo (Camera or Gallery)
+            </label>
+            <input
+              id="productImageInput"
+              type="file"
+              accept="image/*"
+              required
+              class="block w-full text-xs text-[#5C5A54] file:mr-3 file:border file:border-[#141413] file:bg-[#141413] file:px-3.5 file:py-2 file:text-xs file:font-semibold file:uppercase file:tracking-wider file:text-[#FAF8F5]"
+            >
+
+            <!-- Compression Preview & Size Stats -->
+            <div id="compressionStatsBox" class="mt-3 hidden border hairline-border bg-white p-3">
+              <div class="flex items-center gap-3">
+                <img
+                  id="compressedPreviewImg"
+                  src=""
+                  alt="Compressed WebP preview"
+                  class="h-16 w-16 shrink-0 border hairline-border object-cover bg-[#F2EFE9]"
+                >
+                <div class="min-w-0 flex-1 text-xs">
+                  <p class="font-semibold text-[#141413]">Client-Side WebP Compression Complete</p>
+                  <p id="compressionNumbersText" class="tabular-nums mt-0.5 text-[#5C5A54]"></p>
+                  <p id="compressionDimensionsText" class="tabular-nums mt-0.5 text-[11px] text-emerald-800 font-medium"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="productNameInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                2. Item Title
+              </label>
+              <input
+                id="productNameInput"
+                type="text"
+                required
+                placeholder="e.g. 6 Yards Super Wax Ankara"
+                class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              >
+            </div>
+
+            <div>
+              <label for="productPriceInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                3. Price in Naira (&#8358;)
+              </label>
+              <input
+                id="productPriceInput"
+                type="number"
+                min="0"
+                step="1"
+                required
+                placeholder="e.g. 15000"
+                class="tabular-nums w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              >
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="productCategoryInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                4. Category Label
+              </label>
+              <input
+                id="productCategoryInput"
+                type="text"
+                placeholder="e.g. Fabrics, Grills, Shoes, Gadgets"
+                value="General"
+                class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              >
+            </div>
+
+            <div>
+              <label for="productStockSelect" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                5. Initial Availability
+              </label>
+              <select
+                id="productStockSelect"
+                class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+              >
+                <option value="1">In Stock (Ready to Order)</option>
+                <option value="0">Sold Out (Display Only)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="productDescInput" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+              6. Short Details (Optional)
+            </label>
+            <input
+              id="productDescInput"
+              type="text"
+              placeholder="Sizes, colors, portions, or delivery window..."
+              class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413] focus:border-[#141413] focus:outline-none"
+            >
+          </div>
+
+          <button
+            id="uploadProductBtn"
+            type="submit"
+            class="w-full bg-[#0f766e] py-3 text-xs font-semibold uppercase tracking-widest text-white transition hover:bg-[#0d635c] disabled:opacity-50"
+          >
+            Publish Item to Storefront
+          </button>
+        </form>
+      </section>
+
+      <!-- Existing Catalog Inventory & Stock Toggles -->
+      <section class="border hairline-border bg-white p-5">
+        <div class="border-b hairline-border pb-3 mb-4 flex items-center justify-between">
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-widest text-[#5C5A54]">Live Shelf Management</p>
+            <h2 class="font-serif-editorial text-xl font-semibold text-[#141413]">
+              Catalog Items (<span id="adminItemCount">0</span>)
+            </h2>
+          </div>
+          <span class="text-xs text-[#5C5A54]">Tap to toggle stock or delete</span>
+        </div>
+
+        <div id="adminProductsList" class="divide-y divide-[#E2DDD3] border hairline-border"></div>
+      </section>
+
+      <!-- Store Settings Editor -->
+      <section class="border hairline-border bg-white p-5">
+        <div class="border-b hairline-border pb-3 mb-4">
+          <p class="text-[11px] font-bold uppercase tracking-widest text-[#5C5A54]">Store Profile</p>
+          <h2 class="font-serif-editorial text-xl font-semibold text-[#141413]">WhatsApp &amp; Location Details</h2>
+        </div>
+
+        <form id="updateStoreForm" class="space-y-4">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <label for="editStoreName" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                Business Name
+              </label>
+              <input
+                id="editStoreName"
+                type="text"
+                required
+                class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413]"
+              >
+            </div>
+            <div>
+              <label for="editStoreWhatsapp" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+                WhatsApp Number (080 / 081 / 090 / 234)
+              </label>
+              <input
+                id="editStoreWhatsapp"
+                type="text"
+                required
+                class="tabular-nums w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413]"
+              >
+            </div>
+          </div>
+          <div>
+            <label for="editStoreTagline" class="block text-xs font-semibold uppercase tracking-wider text-[#141413] mb-1">
+              Location &amp; Delivery Tagline
+            </label>
+            <input
+              id="editStoreTagline"
+              type="text"
+              class="w-full border hairline-border bg-[#FAF8F5] px-3 py-2 text-sm text-[#141413]"
+            >
+          </div>
+          <button
+            type="submit"
+            class="border border-[#141413] bg-[#141413] px-5 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#FAF8F5] hover:bg-stone-800"
+          >
+            Save Store Details
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="mx-auto max-w-3xl border-t hairline-border px-4 py-6 mt-8 text-xs text-[#5C5A54]">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <span>ShopLink NG Merchant Desk</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="/privacy" class="underline underline-offset-4 hover:text-[#141413]">Privacy Policy</a>
+        <a href="/terms-of-service" class="underline underline-offset-4 hover:text-[#141413]">Terms of Service</a>
+        <a href="/terms-of-use" class="underline underline-offset-4 hover:text-[#141413]">Terms of Use</a>
+        <a href="/terms-and-conditions" class="underline underline-offset-4 hover:text-[#141413]">Terms and Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const state = {
+        slug: '',
+        domain: '',
+        pin: '',
+        store: null,
+        products: [],
+        compressedBlob: null,
+        compressionMeta: null
+      };
+
+      const nairaFormatter = new Intl.NumberFormat('en-NG');
+      function formatNaira(amount) {
+        return '\u20A6' + nairaFormatter.format(Number(amount) || 0);
+      }
+
+      function formatKB(bytes) {
+        const kb = bytes / 1024;
+        if (kb >= 1024) {
+          return (kb / 1024).toFixed(2) + ' MB';
+        }
+        return Math.max(1, Math.round(kb)) + ' KB';
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function sanitizeAccentColor(rawColor) {
+        const candidate = String(rawColor || '').trim();
+        return /^#[0-9a-fA-F]{6}$/.test(candidate) ? candidate : '#0f766e';
+      }
+
+      function sanitizeMediaUrl(rawUrl, fallbackKey) {
+        const candidate = String(rawUrl || (fallbackKey ? `/media/${fallbackKey}` : '')).trim();
+        return candidate.startsWith('/media/') || candidate.startsWith('https://')
+          ? candidate
+          : '/media/demo/default';
+      }
+
+      async function parseApiJson(res) {
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (_) {
+          throw new Error(
+            `Server returned HTML instead of JSON (HTTP ${res.status}). Make sure the site is deployed with Netlify Functions (via Git or npx netlify deploy --prod), not static drag-and-drop.`
+          );
+        }
+      }
+
+      function showToast(message, isError = false) {
+        const el = document.getElementById('statusToast');
+        el.textContent = message;
+        el.className = isError
+          ? 'mb-5 border border-red-800 bg-red-50 px-4 py-3 text-xs font-semibold text-red-900'
+          : 'mb-5 border border-[#141413] bg-white px-4 py-3 text-xs font-semibold text-[#141413]';
+        el.classList.remove('hidden');
+      }
+
+      function detectStoreTarget() {
+        const url = new URL(window.location.href);
+        const pathMatch = url.pathname.match(/^\/s\/([a-zA-Z0-9_-]+)\/admin/);
+        const querySlug = url.searchParams.get('slug') || '';
+        const queryDomain = url.searchParams.get('domain') || '';
+
+        if (pathMatch && pathMatch[1]) {
+          state.slug = pathMatch[1].toLowerCase();
+        } else if (querySlug) {
+          state.slug = querySlug.toLowerCase();
+        } else if (queryDomain) {
+          state.domain = queryDomain.toLowerCase();
+        } else {
+          state.domain = window.location.hostname.toLowerCase();
+        }
+      }
+
+      function getPinSessionKey() {
+        return 'delta_admin_pin_' + (state.slug || state.domain || 'default');
+      }
+
+      /**
+       * Client-Side HTML5 Canvas WebP Compressor:
+       * Scales image proportionally to max 800px width, fills warm paper backdrop,
+       * and encodes to image/webp at 0.78 quality (stepping down to 0.66 if > 125KB).
+       */
+      function compressImageToWebP(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type.startsWith('image/')) {
+            reject(new Error('Please select a valid image file from your device.'));
+            return;
+          }
+
+          const objectUrl = URL.createObjectURL(file);
+          const img = new Image();
+
+          img.onload = function () {
+            URL.revokeObjectURL(objectUrl);
+
+            const MAX_WIDTH = 800;
+            const MAX_HEIGHT = 1000;
+            let targetWidth = img.naturalWidth || img.width;
+            let targetHeight = img.naturalHeight || img.height;
+
+            if (targetWidth > MAX_WIDTH) {
+              const ratio = MAX_WIDTH / targetWidth;
+              targetWidth = MAX_WIDTH;
+              targetHeight = Math.round(targetHeight * ratio);
+            }
+            if (targetHeight > MAX_HEIGHT) {
+              const ratio = MAX_HEIGHT / targetHeight;
+              targetHeight = MAX_HEIGHT;
+              targetWidth = Math.round(targetWidth * ratio);
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = targetWidth;
+            canvas.height = targetHeight;
+
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FAF8F5';
+            ctx.fillRect(0, 0, targetWidth, targetHeight);
+            ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+
+            canvas.toBlob(
+              (firstBlob) => {
+                if (!firstBlob) {
+                  reject(new Error('Browser could not encode image.'));
+                  return;
+                }
+                // If blob exceeds 125KB, run a second pass at 0.66 quality to stay within ~60KB to 110KB
+                if (firstBlob.size > 125 * 1024) {
+                  canvas.toBlob(
+                    (secondBlob) => {
+                      const chosen = secondBlob && secondBlob.size < firstBlob.size ? secondBlob : firstBlob;
+                      resolve({
+                        blob: chosen,
+                        originalBytes: file.size,
+                        compressedBytes: chosen.size,
+                        width: targetWidth,
+                        height: targetHeight,
+                        quality: 0.66
+                      });
+                    },
+                    'image/webp',
+                    0.66
+                  );
+                } else {
+                  resolve({
+                    blob: firstBlob,
+                    originalBytes: file.size,
+                    compressedBytes: firstBlob.size,
+                    width: targetWidth,
+                    height: targetHeight,
+                    quality: 0.78
+                  });
+                }
+              },
+              'image/webp',
+              0.78
+            );
+          };
+
+          img.onerror = function () {
+            URL.revokeObjectURL(objectUrl);
+            reject(new Error('Could not decode the selected photo. Try another image.'));
+          };
+
+          img.src = objectUrl;
+        });
+      }
+
+      /**
+       * Fetches store and product data with cache-busting (?fresh=1) so admin always sees live D1 rows.
+       */
+      async function fetchFreshStoreCatalog() {
+        const params = new URLSearchParams();
+        if (state.slug) params.set('slug', state.slug);
+        if (state.domain && !state.slug) params.set('domain', state.domain);
+        params.set('fresh', '1');
+        params.set('_t', String(Date.now()));
+
+        const res = await fetch(`/api/store-data?${params.toString()}`, {
+          cache: 'no-store'
+        });
+        const data = await parseApiJson(res);
+        if (!res.ok || !data.store) {
+          throw new Error(data.error || 'Storefront could not be found.');
+        }
+
+        state.store = data.store;
+        state.slug = data.store.slug;
+        state.products = Array.isArray(data.products) ? data.products : [];
+        updateStoreHeaderUI();
+        renderAdminProducts();
+      }
+
+      function updateStoreHeaderUI() {
+        if (!state.store) return;
+        const safeAccent = sanitizeAccentColor(state.store.accent_color || state.store.theme_color);
+        document.documentElement.style.setProperty('--accent', safeAccent);
+        document.title = `${state.store.name} | Merchant Desk`;
+        document.getElementById('adminStoreName').textContent = state.store.name;
+        document.getElementById('pinStoreContextLabel').textContent =
+          `Store: ${state.store.name} (/s/${state.store.slug}). Enter your Admin PIN to continue.`;
+
+        const publicUrl = `${window.location.origin}/s/${encodeURIComponent(state.store.slug)}`;
+        document.getElementById('viewLiveStoreBtn').href = `/s/${encodeURIComponent(state.store.slug)}`;
+        document.getElementById('publicLinkDisplay').textContent = publicUrl;
+
+        document.getElementById('editStoreName').value = state.store.name || '';
+        document.getElementById('editStoreWhatsapp').value = state.store.whatsapp || '';
+        document.getElementById('editStoreTagline').value = state.store.tagline || '';
+      }
+
+      function renderAdminProducts() {
+        const listEl = document.getElementById('adminProductsList');
+        document.getElementById('adminItemCount').textContent = `${state.products.length} / 60`;
+
+        if (state.products.length === 0) {
+          listEl.innerHTML = `
+            <div class="p-8 text-center text-xs text-[#5C5A54]">
+              Your catalog has no items yet. Use the form above to compress and publish your first product photo.
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = state.products
+          .map((item) => {
+            const inStock = Number(item.in_stock) === 1;
+            const imgUrl = escapeHtml(sanitizeMediaUrl(item.image_url, item.image_key));
+            return `
+              <div class="flex flex-col gap-3 p-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img
+                    src="${imgUrl}"
+                    alt="${escapeHtml(item.name)}"
+                    class="h-14 w-14 shrink-0 border hairline-border object-cover bg-[#F2EFE9] ${
+                      inStock ? '' : 'opacity-50 grayscale'
+                    }"
+                  />
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="border hairline-border bg-[#FAF8F5] px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#5C5A54]">
+                        ${escapeHtml(item.category || 'General')}
+                      </span>
+                      <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                        inStock
+                          ? 'bg-emerald-100 text-emerald-900'
+                          : 'bg-stone-800 text-stone-100'
+                      }">
+                        ${inStock ? 'In Stock' : 'Sold Out'}
+                      </span>
+                    </div>
+                    <h3 class="font-serif-editorial mt-1 text-base font-semibold text-[#141413] truncate">
+                      ${escapeHtml(item.name)}
+                    </h3>
+                    <p class="tabular-nums text-xs font-bold text-[#141413]">
+                      ${formatNaira(item.price_naira)}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                  <button
+                    type="button"
+                    data-toggle-id="${escapeHtml(item.id)}"
+                    data-next-stock="${inStock ? '0' : '1'}"
+                    class="border hairline-border bg-[#FAF8F5] px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-[#141413] hover:bg-[#E2DDD3]"
+                  >
+                    ${inStock ? 'Mark Sold Out' : 'Mark In Stock'}
+                  </button>
+                  <button
+                    type="button"
+                    data-delete-id="${escapeHtml(item.id)}"
+                    data-delete-name="${escapeHtml(item.name)}"
+                    class="border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider text-red-900 hover:bg-red-100"
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('button[data-toggle-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-toggle-id');
+            const nextStock = Number(btn.getAttribute('data-next-stock'));
+            btn.disabled = true;
+            btn.textContent = 'Updating...';
+            try {
+              const res = await fetch(`/api/products/${encodeURIComponent(id)}`, {
+                method: 'PATCH',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'x-admin-pin': state.pin
+                },
+                body: JSON.stringify({ in_stock: nextStock })
+              });
+              const data = await parseApiJson(res);
+              if (!res.ok) throw new Error(data.error || 'Could not update stock status.');
+              await fetchFreshStoreCatalog();
+              showToast(`Updated stock status to ${nextStock === 1 ? 'In Stock' : 'Sold Out'}.`);
+            } catch (err) {
+              showToast(err.message, true);
+              btn.disabled = false;
+            }
+          });
+        });
+
+        listEl.querySelectorAll('button[data-delete-id]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.getAttribute('data-delete-id');
+            const itemName = btn.getAttribute('data-delete-name');
+            if (!window.confirm(`Delete "${itemName}" from your catalog and remove its R2 image?`)) {
+              return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Deleting...';
+            try {
+              const res = await fetch(`/api/products/${encodeURIComponent(id)}`, {
+                method: 'DELETE',
+                headers: {
+                  'x-admin-pin': state.pin
+                }
+              });
+              const data = await parseApiJson(res);
+              if (!res.ok) throw new Error(data.error || 'Could not delete item.');
+              await fetchFreshStoreCatalog();
+              showToast(`Deleted "${itemName}" and cleaned up R2 media.`);
+            } catch (err) {
+              showToast(err.message, true);
+              btn.disabled = false;
+            }
+          });
+        });
+      }
+
+      async function verifyAndUnlock(pinToVerify) {
+        const res = await fetch('/api/store-auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            slug: state.slug,
+            domain: state.domain,
+            pin: pinToVerify
+          })
+        });
+        const data = await parseApiJson(res);
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Invalid Admin PIN.');
+        }
+
+        state.pin = pinToVerify;
+        sessionStorage.setItem(getPinSessionKey(), pinToVerify);
+        document.getElementById('pinLockSection').classList.add('hidden');
+        document.getElementById('merchantWorkspace').classList.remove('hidden');
+        document.getElementById('lockSessionBtn').classList.remove('hidden');
+        await fetchFreshStoreCatalog();
+      }
+
+      // Wire Image File Selection & Live WebP Compression
+      document.getElementById('productImageInput').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        const statsBox = document.getElementById('compressionStatsBox');
+        if (!file) {
+          state.compressedBlob = null;
+          statsBox.classList.add('hidden');
+          return;
+        }
+
+        try {
+          const result = await compressImageToWebP(file);
+          state.compressedBlob = result.blob;
+          state.compressionMeta = result;
+
+          const previewUrl = URL.createObjectURL(result.blob);
+          document.getElementById('compressedPreviewImg').src = previewUrl;
+
+          const savedPct =
+            result.originalBytes > result.compressedBytes
+              ? Math.round((1 - result.compressedBytes / result.originalBytes) * 100)
+              : 0;
+
+          document.getElementById('compressionNumbersText').textContent =
+            `Original: ${formatKB(result.originalBytes)} -> WebP: ${formatKB(result.compressedBytes)} (${savedPct}% saved)`;
+          document.getElementById('compressionDimensionsText').textContent =
+            `Output: ${result.width}x${result.height}px WebP @ q=${result.quality}`;
+          statsBox.classList.remove('hidden');
+        } catch (err) {
+          state.compressedBlob = null;
+          statsBox.classList.add('hidden');
+          showToast(err.message, true);
+        }
+      });
+
+      // Wire Product Upload Form
+      document.getElementById('createProductForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!state.compressedBlob) {
+          showToast('Please select a product image first.', true);
+          return;
+        }
+
+        const submitBtn = document.getElementById('uploadProductBtn');
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Uploading Compressed WebP...';
+
+        try {
+          const formData = new FormData();
+          formData.append('store_slug', state.slug);
+          formData.append('name', document.getElementById('productNameInput').value.trim());
+          formData.append('price_naira', document.getElementById('productPriceInput').value.trim());
+          formData.append('category', document.getElementById('productCategoryInput').value.trim() || 'General');
+          formData.append('in_stock', document.getElementById('productStockSelect').value);
+          formData.append('description', document.getElementById('productDescInput').value.trim());
+          formData.append('image', state.compressedBlob, 'product.webp');
+
+          const res = await fetch('/api/products', {
+            method: 'POST',
+            headers: {
+              'x-admin-pin': state.pin
+            },
+            body: formData
+          });
+          const data = await parseApiJson(res);
+          if (!res.ok) {
+            throw new Error(data.error || 'Failed to upload product.');
+          }
+
+          document.getElementById('createProductForm').reset();
+          document.getElementById('compressionStatsBox').classList.add('hidden');
+          state.compressedBlob = null;
+
+          await fetchFreshStoreCatalog();
+          showToast(`Published "${data.product.name}" (${formatNaira(data.product.price_naira)}) to your catalog.`);
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Publish Item to Storefront';
+        }
+      });
+
+      // Wire PIN Submit Form
+      document.getElementById('pinVerifyForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pinVal = document.getElementById('adminPinInput').value.trim();
+        const btn = document.getElementById('pinSubmitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Verifying PIN...';
+        try {
+          await verifyAndUnlock(pinVal);
+          showToast('Merchant desk unlocked.');
+        } catch (err) {
+          showToast(err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Unlock Workspace';
+        }
+      });
+
+      // Wire Store Profile Update
+      document.getElementById('updateStoreForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          const res = await fetch(`/api/stores/${encodeURIComponent(state.slug)}`, {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-admin-pin': state.pin
+            },
+            body: JSON.stringify({
+              name: document.getElementById('editStoreName').value.trim(),
+              whatsapp: document.getElementById('editStoreWhatsapp').value.trim(),
+              tagline: document.getElementById('editStoreTagline').value.trim()
+            })
+          });
+          const data = await parseApiJson(res);
+          if (!res.ok) throw new Error(data.error || 'Could not update store details.');
+          await fetchFreshStoreCatalog();
+          showToast('Store WhatsApp and profile settings updated.');
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      // Copy Link & Fresh Reload Buttons
+      document.getElementById('copyStoreLinkBtn').addEventListener('click', async () => {
+        const link = `${window.location.origin}/s/${state.slug}`;
+        try {
+          await navigator.clipboard.writeText(link);
+          showToast('Copied public storefront link to clipboard.');
+        } catch (_) {
+          showToast(`Store link: ${link}`);
+        }
+      });
+
+      document.getElementById('refreshCatalogBtn').addEventListener('click', async () => {
+        try {
+          await fetchFreshStoreCatalog();
+          showToast('Reloaded live catalog directly from Cloudflare D1 (cache bypassed).');
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      document.getElementById('lockSessionBtn').addEventListener('click', () => {
+        sessionStorage.removeItem(getPinSessionKey());
+        state.pin = '';
+        document.getElementById('merchantWorkspace').classList.add('hidden');
+        document.getElementById('lockSessionBtn').classList.add('hidden');
+        document.getElementById('pinLockSection').classList.remove('hidden');
+        document.getElementById('adminPinInput').value = '';
+      });
+
+      // Initialize Admin Desk
+      (async function init() {
+        detectStoreTarget();
+        try {
+          await fetchFreshStoreCatalog();
+          const savedPin = sessionStorage.getItem(getPinSessionKey());
+          if (savedPin) {
+            await verifyAndUnlock(savedPin);
+          }
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>

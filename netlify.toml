@@ -1,0 +1,39 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# API and Cloudflare R2 media proxy routes
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/api/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/media/*"
+  to = "/.netlify/functions/api/media/:splat"
+  status = 200
+  force = true
+
+# Dynamic storefront and merchant admin slug routes
+# Static pages (/start, /create, /admin, /privacy, /terms-of-service,
+# /terms-of-use, /terms-and-conditions) are served natively by Netlify from public/
+[[redirects]]
+  from = "/s/:slug/admin"
+  to = "/admin.html"
+  status = 200
+
+[[redirects]]
+  from = "/s/:slug"
+  to = "/store.html"
+  status = 200
+
+# Security headers for static HTML pages
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

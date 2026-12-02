@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Your WhatsApp Storefront | ShopLink NG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #FAF8F5;
+      --paper-muted: #F3EFE8;
+      --surface: #FFFFFF;
+      --ink: #141413;
+      --ink-muted: #57544E;
+      --hairline: #E2DDD3;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ECFDF5;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 72px 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, p {
+      margin: 0;
+    }
+
+    .font-serif {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+      letter-spacing: -0.02em;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* Header */
+    .site-header {
+      border-bottom: 1px solid var(--hairline);
+      background-color: var(--paper);
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      background-color: var(--emerald);
+      display: inline-block;
+    }
+
+    .brand-name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .back-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+      padding: 8px 14px;
+    }
+
+    .back-link:hover {
+      color: var(--ink);
+      background-color: var(--paper-muted);
+    }
+
+    /* Page Intro */
+    .page-intro {
+      padding: 36px 0 28px 0;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--emerald-dark);
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .page-sub {
+      margin-top: 8px;
+      font-size: 15px;
+      color: var(--ink-muted);
+      max-width: 620px;
+    }
+
+    /* Two-Column Checkout Layout */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .card {
+      border: 1px solid var(--hairline);
+      background-color: var(--surface);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .card-head {
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+    }
+
+    .card-step {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
+    .card-title {
+      font-size: 21px;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Plan Options */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .plan-option {
+      border: 1px solid var(--hairline);
+      background-color: var(--paper);
+      padding: 18px;
+      cursor: pointer;
+      display: block;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .plan-option.selected {
+      border: 2px solid var(--ink);
+      background-color: var(--surface);
+    }
+
+    .plan-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .plan-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-dark);
+      background-color: var(--emerald-soft);
+      border: 1px solid var(--emerald);
+      padding: 2px 8px;
+      margin-bottom: 6px;
+    }
+
+    .plan-name {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .plan-price {
+      font-size: 18px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .plan-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .sub-choices {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .sub-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--hairline);
+      background-color: var(--paper);
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+
+    /* Add-on Rows */
+    .addon-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .addon-box {
+      border: 1px solid var(--hairline);
+      background-color: var(--paper);
+      padding: 16px;
+    }
+
+    .addon-label {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .addon-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .addon-left input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--emerald);
+    }
+
+    .addon-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .addon-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .addon-price {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--emerald-dark);
+      white-space: nowrap;
+    }
+
+    .domain-extra {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .domain-extra.visible {
+      display: flex;
+    }
+
+    /* Form Controls */
+    .field-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .field-input, .field-select {
+      width: 100%;
+      border: 1px solid var(--hairline);
+      background-color: var(--paper);
+      padding: 11px 12px;
+      font-size: 14px;
+      color: var(--ink);
+      font-family: inherit;
+    }
+
+    .field-input:focus, .field-select:focus {
+      outline: none;
+      border-color: var(--ink);
+      background-color: var(--surface);
+    }
+
+    .field-hint {
+      margin-top: 5px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .field-hint.ok {
+      color: var(--emerald-dark);
+      font-weight: 600;
+    }
+
+    /* Order Summary Sidebar */
+    .summary-card {
+      border: 2px solid var(--ink);
+      background-color: var(--surface);
+      padding: 24px;
+      position: sticky;
+      top: 24px;
+    }
+
+    .summary-rows {
+      margin: 16px 0;
+      padding: 14px 0;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .summary-total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .summary-total-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .summary-total-amount {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .btn-pay {
+      width: 100%;
+      background-color: var(--emerald);
+      color: #FFFFFF;
+      border: 1px solid var(--emerald);
+      padding: 14px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .btn-pay:hover {
+      background-color: var(--emerald-dark);
+    }
+
+    .btn-pay:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .summary-note {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .alert-box {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid #991b1b;
+      background-color: #FEF2F2;
+      color: #991b1b;
+    }
+
+    .alert-box.visible {
+      display: block;
+    }
+
+    @media (min-width: 640px) {
+      .field-grid.two-col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .checkout-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="font-serif brand-name">ShopLink NG</span>
+      </a>
+      <a href="index.html" class="back-link">&larr; Back to Overview</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-intro">
+      <p class="eyebrow">Self-Service Storefront Setup</p>
+      <h1 class="font-serif page-title">Pick your plan and launch your WhatsApp store.</h1>
+      <p class="page-sub">
+        Choose the one-time setup with zero monthly bills or start small with a monthly or quarterly plan. Transfer directly to our Zenith Bank account and send your receipt on WhatsApp for fast activation.
+      </p>
+    </div>
+
+    <form id="checkoutForm" class="checkout-grid">
+      <div>
+        <!-- Step 1: Plan Selection -->
+        <section class="card">
+          <div class="card-head">
+            <p class="card-step">Step 1 of 3</p>
+            <h2 class="font-serif card-title">Choose Your Store Plan</h2>
+          </div>
+
+          <div class="plan-grid">
+            <!-- Model A -->
+            <div id="cardModelA" class="plan-option selected" data-plan="model_a">
+              <div class="plan-top">
+                <div>
+                  <span class="plan-tag">Most Popular, Zero Monthly Bills</span>
+                  <p class="plan-name">Model A: One-Time Setup + Lifetime Free Store Link</p>
+                </div>
+                <span class="plan-price tabular-nums">&#8358;45,000</span>
+              </div>
+              <p class="plan-desc">
+                Get your store link (<code>/s/yourbusiness</code>) and PIN-protected phone dashboard with automatic photo shrinking so your shop loads fast on any network, with zero monthly hosting bills forever.
+              </p>
+            </div>
+
+            <!-- Model B -->
+            <div id="cardModelB" class="plan-option" data-plan="model_b">
+              <div class="plan-top">
+                <div>
+                  <span class="plan-tag" style="background-color: #FAF8F5; color: #141413; border-color: #141413;">Low Upfront Entry</span>
+                  <p class="plan-name">Model B: Low Setup + Monthly or Quarterly Plan</p>
+                </div>
+                <span class="plan-price tabular-nums">&#8358;10,000 + plan</span>
+              </div>
+              <p class="plan-desc">
+                Same fast storefront and mobile phone uploader with a lower starting fee. Renew monthly or quarterly anytime without losing your uploaded product photos.
+              </p>
+              <div class="sub-choices">
+                <label class="sub-pill">
+                  <input type="radio" name="model_b_mode" value="monthly" checked>
+                  Monthly: &#8358;10,000 setup + &#8358;5,000/mo (&#8358;15,000 today)
+                </label>
+                <label class="sub-pill">
+                  <input type="radio" name="model_b_mode" value="quarterly">
+                  Quarterly: &#8358;10,000 setup + &#8358;15,000/qtr (&#8358;25,000 today)
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 2: Optional Add-Ons (Model C) -->
+        <section class="card">
+          <div class="card-head">
+            <p class="card-step">Step 2 of 3 (Optional)</p>
+            <h2 class="font-serif card-title">Add-On Upgrades for Faster Launch</h2>
+          </div>
+
+          <div class="addon-list">
+            <!-- Custom .com.ng Domain + Business Email -->
+            <div class="addon-box">
+              <label class="addon-label">
+                <div class="addon-left">
+                  <input id="addonDomainCheck" type="checkbox">
+                  <div>
+                    <p class="addon-title">Custom .com.ng Domain + Business Email Setup</p>
+                    <p class="addon-sub">
+                      Get your own branded web address (like <code>yourshop.com.ng</code>) plus free business email forwarding and replies from Gmail, or connection to Zoho Mail, with zero monthly web hosting fees.
+                    </p>
+                  </div>
+                </div>
+                <span class="addon-price tabular-nums">+&#8358;28,000/yr</span>
+              </label>
+
+              <div id="domainExtraFields" class="domain-extra">
+                <div class="field-grid two-col">
+                  <div>
+                    <label for="customDomainInput" class="field-label">Preferred .com.ng Domain</label>
+                    <input id="customDomainInput" type="text" placeholder="e.g. aminahair.com.ng" class="field-input">
+                  </div>
+                  <div>
+                    <label for="emailOptionSelect" class="field-label">Business Email Option</label>
+                    <select id="emailOptionSelect" class="field-select">
+                      <option value="gmail_routing">Free Email Forwarding &amp; Replies via Gmail</option>
+                      <option value="zoho_mx">Dedicated Business Mailbox (Zoho Mail / Custom)</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Done-For-You 25-Item Upload -->
+            <div class="addon-box">
+              <label class="addon-label">
+                <div class="addon-left">
+                  <input id="addonCatalogCheck" type="checkbox">
+                  <div>
+                    <p class="addon-title">Done-For-You 25-Item Catalog Upload</p>
+                    <p class="addon-sub">
+                      Too busy to upload? Send us up to 25 product photos and Naira prices on WhatsApp and we will arrange and publish your whole first shelf for you.
+                    </p>
+                  </div>
+                </div>
+                <span class="addon-price tabular-nums">+&#8358;10,000</span>
+              </label>
+            </div>
+
+            <!-- Brand Flyer or QR Counter Stand -->
+            <div class="addon-box">
+              <div class="addon-label" style="cursor: default;">
+                <div>
+                  <p class="addon-title">Brand Promo Flyer or QR Counter Stand Design</p>
+                  <p class="addon-sub">
+                    Give walk-in customers and WhatsApp Status viewers a sharp graphic they can scan to open your store immediately.
+                  </p>
+                </div>
+                <span class="addon-price tabular-nums">+&#8358;5,000 to &#8358;10,000</span>
+              </div>
+              <div style="margin-top: 10px;">
+                <select id="addonFlyerSelect" class="field-select">
+                  <option value="none">No flyer needed right now (&#8358;0)</option>
+                  <option value="basic_5k">WhatsApp &amp; Instagram Promo Flyer (+&#8358;5,000)</option>
+                  <option value="stand_10k">Promo Flyer + Print-Ready QR Counter Stand (+&#8358;10,000)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 3: Store Details -->
+        <section class="card">
+          <div class="card-head">
+            <p class="card-step">Step 3 of 3</p>
+            <h2 class="font-serif card-title">Your Business Details</h2>
+          </div>
+
+          <div id="checkoutAlert" class="alert-box"></div>
+
+          <div class="field-grid two-col">
+            <div>
+              <label for="businessNameInput" class="field-label">Business Name</label>
+              <input id="businessNameInput" type="text" required placeholder="e.g. Amina's Luxe Hair" class="field-input">
+            </div>
+            <div>
+              <label for="storeSlugInput" class="field-label">Your Store Link Name</label>
+              <input id="storeSlugInput" type="text" required placeholder="e.g. amina-hair" class="field-input">
+              <p id="slugPreviewHint" class="field-hint">Your store opens at /s/your-business</p>
+            </div>
+          </div>
+
+          <div class="field-grid two-col" style="margin-top: 16px;">
+            <div>
+              <label for="whatsappInput" class="field-label">WhatsApp Order Number</label>
+              <input id="whatsappInput" type="text" required placeholder="e.g. 0803 123 4567" class="field-input tabular-nums">
+              <p id="phoneHint" class="field-hint">Enter your regular 080, 081, 090, 091, or 070 number</p>
+            </div>
+            <div>
+              <label for="receiptEmailInput" class="field-label">Email Address (For Receipt)</label>
+              <input id="receiptEmailInput" type="email" required placeholder="e.g. amina@gmail.com" class="field-input">
+            </div>
+          </div>
+
+          <div class="field-grid two-col" style="margin-top: 16px;">
+            <div>
+              <label for="adminPinInput" class="field-label">Choose Your 4 to 8 Digit Admin PIN</label>
+              <input id="adminPinInput" type="password" inputmode="numeric" minlength="4" maxlength="12" required placeholder="e.g. 4820" class="field-input tabular-nums">
+              <p class="field-hint">Used to unlock your phone dashboard when uploading products</p>
+            </div>
+            <div>
+              <label for="taglineInput" class="field-label">Location &amp; Delivery Note (Optional)</label>
+              <input id="taglineInput" type="text" placeholder="e.g. Jakpa Road Warri, same-day delivery" class="field-input">
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sticky Order Summary -->
+      <aside class="summary-card">
+        <p class="eyebrow">Order Summary</p>
+        <h2 class="font-serif" style="font-size: 22px; font-weight: 600;">Ready to Launch</h2>
+
+        <div id="summaryRows" class="summary-rows"></div>
+
+        <div class="summary-total-row">
+          <span class="summary-total-label">Total Due Today</span>
+          <span id="summaryTotalAmount" class="font-serif summary-total-amount tabular-nums">&#8358;45,000</span>
+        </div>
+
+        <!-- Direct Bank Transfer Box -->
+        <div style="border: 1px solid #E2DDD3; background-color: #FAF8F5; padding: 14px; margin-bottom: 16px; font-size: 13px;">
+          <p style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: #047857; margin-bottom: 8px;">
+            Bank Transfer Payment Details
+          </p>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+            <span style="color: #57544E;">Bank:</span>
+            <strong>Zenith Bank</strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
+            <span style="color: #57544E;">Account Number:</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              <strong class="tabular-nums" style="font-size: 15px;">4217250634</strong>
+              <button
+                type="button"
+                id="copyAccountBtn"
+                style="border: 1px solid #141413; background: #FFFFFF; padding: 2px 7px; font-size: 10px; font-weight: 700; text-transform: uppercase; cursor: pointer;"
+              >
+                Copy
+              </button>
+            </span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span style="color: #57544E;">Account Name:</span>
+            <strong>Ovedhe Benjamin</strong>
+          </div>
+        </div>
+
+        <button id="payNowBtn" type="submit" class="btn-pay">
+          Confirm Transfer on WhatsApp &rarr;
+        </button>
+
+        <p class="summary-note">
+          Transfer the exact total above to Zenith Bank (4217250634, Ovedhe Benjamin), then tap the button above to send your business details and transfer receipt directly to our WhatsApp (+2349139239161).
+          <a
+            href="https://wa.me/2349139239161?text=Hello%2C%20I%20am%20on%20the%20storefront%20setup%20page%20and%20have%20a%20quick%20question."
+            target="_blank"
+            rel="noopener"
+            style="text-decoration: underline; font-weight: 600; color: #141413;"
+          >Ask a question on WhatsApp</a>.
+        </p>
+      </aside>
+    </form>
+  </main>
+
+  <footer style="border-top: 1px solid #E2DDD3; margin-top: 40px; padding: 24px 0 36px 0; font-size: 12px; color: #57544E;">
+    <div class="container" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+      <p>ShopLink NG, WhatsApp storefronts for Nigerian small businesses.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px;">
+        <a href="/privacy" style="text-decoration: underline; text-underline-offset: 3px;">Privacy Policy</a>
+        <a href="/terms-of-service" style="text-decoration: underline; text-underline-offset: 3px;">Terms of Service</a>
+        <a href="/terms-of-use" style="text-decoration: underline; text-underline-offset: 3px;">Terms of Use</a>
+        <a href="/terms-and-conditions" style="text-decoration: underline; text-underline-offset: 3px;">Terms and Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const formatter = new Intl.NumberFormat('en-NG');
+      function formatNaira(n) {
+        return '\u20A6' + formatter.format(Number(n) || 0);
+      }
+
+      function sanitizeSlug(raw) {
+        return String(raw || '')
+          .trim()
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, '-')
+          .replace(/-+/g, '-')
+          .replace(/^-|-$/g, '');
+      }
+
+      function previewPhone(raw) {
+        let digits = String(raw || '').replace(/\D/g, '');
+        if (digits.startsWith('2340') && digits.length === 14) digits = '234' + digits.slice(4);
+        else if (digits.length === 11 && digits.startsWith('0')) digits = '234' + digits.slice(1);
+        else if (digits.length === 10 && /^[789][01]\d{8}$/.test(digits)) digits = '234' + digits;
+        return digits;
+      }
+
+      let selectedPlan = 'model_a';
+      let slugEdited = false;
+
+      const cardA = document.getElementById('cardModelA');
+      const cardB = document.getElementById('cardModelB');
+      const addonDomain = document.getElementById('addonDomainCheck');
+      const domainExtra = document.getElementById('domainExtraFields');
+      const addonCatalog = document.getElementById('addonCatalogCheck');
+      const addonFlyer = document.getElementById('addonFlyerSelect');
+      const nameInput = document.getElementById('businessNameInput');
+      const slugInput = document.getElementById('storeSlugInput');
+      const whatsappInput = document.getElementById('whatsappInput');
+
+      function getCurrentSelection() {
+        const modeB = document.querySelector('input[name="model_b_mode"]:checked').value;
+        const billingInterval = selectedPlan === 'model_a' ? 'lifetime' : modeB;
+        const items = [];
+        let total = 0;
+
+        if (selectedPlan === 'model_a') {
+          items.push({ label: 'One-Time Setup + Lifetime Free Link', amount: 45000 });
+          total += 45000;
+        } else {
+          items.push({ label: 'Storefront Setup Fee', amount: 10000 });
+          total += 10000;
+          if (billingInterval === 'quarterly') {
+            items.push({ label: 'Quarterly Plan (90 Days)', amount: 15000 });
+            total += 15000;
+          } else {
+            items.push({ label: 'Monthly Plan (30 Days)', amount: 5000 });
+            total += 5000;
+          }
+        }
+
+        if (addonDomain.checked) {
+          items.push({ label: 'Custom .com.ng Domain + Free Custom Email (1 Yr)', amount: 28000 });
+          total += 28000;
+        }
+        if (addonCatalog.checked) {
+          items.push({ label: 'Done-For-You 25-Item Upload', amount: 10000 });
+          total += 10000;
+        }
+        if (addonFlyer.value === 'basic_5k') {
+          items.push({ label: 'Brand Promo Flyer Design', amount: 5000 });
+          total += 5000;
+        } else if (addonFlyer.value === 'stand_10k') {
+          items.push({ label: 'Promo Flyer + QR Counter Stand', amount: 10000 });
+          total += 10000;
+        }
+
+        return { planType: selectedPlan, billingInterval, items, total };
+      }
+
+      function renderSummary() {
+        const sel = getCurrentSelection();
+        const rowsEl = document.getElementById('summaryRows');
+        rowsEl.innerHTML = sel.items
+          .map(
+            (item) => `
+              <div class="summary-row">
+                <span>${item.label}</span>
+                <strong class="tabular-nums">${formatNaira(item.amount)}</strong>
+              </div>
+            `
+          )
+          .join('');
+        document.getElementById('summaryTotalAmount').textContent = formatNaira(sel.total);
+      }
+
+      function selectPlan(plan) {
+        selectedPlan = plan;
+        cardA.classList.toggle('selected', plan === 'model_a');
+        cardB.classList.toggle('selected', plan === 'model_b');
+        renderSummary();
+      }
+
+      cardA.addEventListener('click', () => selectPlan('model_a'));
+      cardB.addEventListener('click', () => selectPlan('model_b'));
+
+      document.querySelectorAll('input[name="model_b_mode"]').forEach((r) => {
+        r.addEventListener('change', () => selectPlan('model_b'));
+      });
+
+      addonDomain.addEventListener('change', () => {
+        domainExtra.classList.toggle('visible', addonDomain.checked);
+        renderSummary();
+      });
+      addonCatalog.addEventListener('change', renderSummary);
+      addonFlyer.addEventListener('change', renderSummary);
+
+      nameInput.addEventListener('input', () => {
+        if (!slugEdited) {
+          const s = sanitizeSlug(nameInput.value);
+          slugInput.value = s;
+          document.getElementById('slugPreviewHint').textContent = s
+            ? 'Your store link will be /s/' + s
+            : 'Your store opens at /s/your-business';
+        }
+      });
+
+      slugInput.addEventListener('input', () => {
+        slugEdited = slugInput.value.trim().length > 0;
+        const s = sanitizeSlug(slugInput.value);
+        document.getElementById('slugPreviewHint').textContent = s
+          ? 'Your store link will be /s/' + s
+          : 'Your store opens at /s/your-business';
+      });
+
+      whatsappInput.addEventListener('input', () => {
+        const hint = document.getElementById('phoneHint');
+        const norm = previewPhone(whatsappInput.value);
+        if (/^234[789][01]\d{8}$/.test(norm)) {
+          hint.textContent = 'Ready for WhatsApp orders: +' + norm;
+          hint.className = 'field-hint ok';
+        } else {
+          hint.textContent = 'Enter your regular 080, 081, 090, 091, or 070 number';
+          hint.className = 'field-hint';
+        }
+      });
+
+      // Pre-fill slug or plan from query string if arriving from a renewal prompt
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('slug')) {
+        slugInput.value = sanitizeSlug(urlParams.get('slug'));
+        slugEdited = true;
+      }
+      if (urlParams.get('plan') === 'model_b' || urlParams.get('renew') === '1') {
+        selectPlan('model_b');
+      }
+
+      document.getElementById('copyAccountBtn').addEventListener('click', async () => {
+        const copyBtn = document.getElementById('copyAccountBtn');
+        try {
+          await navigator.clipboard.writeText('4217250634');
+          copyBtn.textContent = 'Copied';
+          setTimeout(() => {
+            copyBtn.textContent = 'Copy';
+          }, 2000);
+        } catch (_) {}
+      });
+
+      document.getElementById('checkoutForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const alertBox = document.getElementById('checkoutAlert');
+        alertBox.classList.remove('visible');
+
+        const btn = document.getElementById('payNowBtn');
+        btn.disabled = true;
+        btn.textContent = 'Preparing WhatsApp Confirmation...';
+
+        const sel = getCurrentSelection();
+        const payload = {
+          name: nameInput.value.trim(),
+          slug: sanitizeSlug(slugInput.value),
+          whatsapp: whatsappInput.value.trim(),
+          email: document.getElementById('receiptEmailInput').value.trim(),
+          admin_pin: document.getElementById('adminPinInput').value.trim(),
+          tagline: document.getElementById('taglineInput').value.trim(),
+          plan_type: sel.planType,
+          billing_interval: sel.billingInterval,
+          addon_domain: addonDomain.checked,
+          custom_domain: addonDomain.checked ? document.getElementById('customDomainInput').value.trim() : '',
+          email_option: document.getElementById('emailOptionSelect').value,
+          addon_catalog_upload: addonCatalog.checked,
+          addon_flyer_tier: addonFlyer.value
+        };
+
+        // Save pending store record when backend is running, without blocking WhatsApp confirmation
+        let orderRef = '';
+        try {
+          const res = await fetch('/api/checkout/init', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.reference) orderRef = data.reference;
+            /*
+            // Paystack redirect commented out until Paystack documents are ready
+            if (data && data.authorization_url) {
+              window.location.href = data.authorization_url;
+              return;
+            }
+            */
+          }
+        } catch (_) {
+          // Continue directly to WhatsApp transfer confirmation
+        }
+
+        const lines = [
+          'Hello Ovedhe Benjamin, I am setting up my WhatsApp storefront and transferring to Zenith Bank (4217250634):',
+          '',
+          'Business Name: ' + payload.name,
+          'Preferred Store Link: /s/' + payload.slug,
+          'My WhatsApp Number: ' + payload.whatsapp,
+          'Receipt Email: ' + payload.email,
+          payload.custom_domain ? 'Preferred .com.ng Domain: ' + payload.custom_domain : null,
+          '',
+          'Selected Items:',
+          ...sel.items.map((item, idx) => (idx + 1) + '. ' + item.label + ' (' + formatNaira(item.amount) + ')'),
+          '',
+          'Total Transfer Amount: ' + formatNaira(sel.total),
+          orderRef ? 'Order Reference: ' + orderRef : null,
+          '',
+          'I will send my Zenith Bank transfer receipt right now for activation.'
+        ].filter((line) => line !== null);
+
+        const waUrl = 'https://wa.me/2349139239161?text=' + encodeURIComponent(lines.join('\n'));
+        window.open(waUrl, '_blank', 'noopener');
+
+        btn.disabled = false;
+        btn.textContent = 'Confirm Transfer on WhatsApp \u2192';
+      });
+
+      renderSummary();
+    })();
+  </script>
+</body>
+</html>
